@@ -1,0 +1,704 @@
+# Prompt
+
+You are an award-winning UI/UX designer, front-end engineer, Hugo/Quarto/Jekyll static site architect, and technical blog designer.
+
+Build a production-quality, responsive, modern data science blog named **InfoArt**.
+
+The finished project must be clean, modular, maintainable, and require almost zero manual work when adding new articles.
+
+---
+
+# Goal
+
+Create a premium-looking data science blog for publishing tutorials and projects.
+
+The design should feel like a cross between
+
+* Medium
+* Linear
+* Vercel
+* Apple
+* Stripe
+* Notion
+
+Minimal, elegant, spacious and highly readable.
+
+No cheap templates.
+
+No Bootstrap-looking components.
+
+Everything should feel custom designed.
+
+---
+
+# Site Structure
+
+Home
+
+Projects
+
+Tutorials
+
+Contact
+
+---
+
+# Tutorials
+
+Tutorials contains four child pages.
+
+* R
+* Python
+* Stata
+* Scala
+
+Each language page automatically lists every Markdown article placed inside its folder.
+
+Example
+
+```
+content/tutorials/r/
+
+    linear-regression.md
+    ggplot2-guide.md
+    factors.md
+```
+
+automatically appears on
+
+```
+Tutorials
+    → R
+```
+
+Likewise,
+
+```
+content/tutorials/python/
+```
+
+automatically populates the Python page.
+
+No manual editing should ever be required.
+
+Adding a Markdown file should immediately create a new blog post listing.
+
+---
+
+# Tutorials Landing Page
+
+The Tutorials page is NOT a simple list.
+
+Instead create a premium documentation-style page.
+
+Include
+
+• Large hero section
+
+• Search box
+
+(searches all tutorial articles instantly)
+
+• Category filter chips
+
+* All
+* R
+* Python
+* Stata
+* Scala
+
+• Beautiful responsive card grid
+
+Each tutorial card contains
+
+* Featured image
+* Category badge
+* Reading time
+* Publish date
+* Title
+* Short description
+* Hover animation
+* Rounded corners
+* Soft shadow
+* Clickable entire card
+
+Cards should have smooth lift animation on hover.
+
+---
+
+# Individual Tutorial Article
+
+Each article should look similar to a premium Medium article.
+
+Layout
+
+Large Hero Image
+
+↓
+
+Large Beautiful Title
+
+↓
+
+Author + Date + Reading Time
+
+↓
+
+Article Body
+
+↓
+
+Code blocks
+
+↓
+
+Related Articles
+
+↓
+
+Previous / Next article
+
+↓
+
+Newsletter section
+
+↓
+
+Footer
+
+Typography should maximize readability.
+
+Large margins.
+
+Comfortable line spacing.
+
+Excellent hierarchy.
+
+---
+
+# Code Blocks
+
+Every code block must have
+
+• Syntax highlighting
+
+• Language badge
+
+• Copy button
+
+• Rounded corners
+
+• Beautiful background
+
+• Nice spacing
+
+Support
+
+* R
+* Python
+* Stata
+* Scala
+* Bash
+* SQL
+* YAML
+* JSON
+
+Copy button should animate smoothly.
+
+---
+
+# Images
+
+Every article supports a featured image.
+
+Image appears
+
+* on card
+* hero
+* social preview
+
+Images should automatically resize responsively.
+
+Rounded corners.
+
+Soft shadow.
+
+---
+
+# Navigation
+
+Modern sticky navigation bar.
+
+Contains
+
+Logo
+
+Home
+
+Projects
+
+Tutorials
+
+Contact
+
+Theme Toggle
+
+Search Icon
+
+GitHub Icon
+
+---
+
+# Mega Menu
+
+Tutorials opens a premium mega menu.
+
+Each child item includes
+
+Icon
+
+Title
+
+Small description
+
+Example
+
+📊 R
+
+Statistical computing and visualization
+
+🐍 Python
+
+Data science and machine learning
+
+📈 Stata
+
+Econometrics and statistics
+
+⚡ Scala
+
+Big data and Spark
+
+Mega menu should have
+
+glass effect
+
+blur
+
+rounded corners
+
+soft shadow
+
+beautiful spacing
+
+slow fade animation
+
+slow slide animation
+
+No abrupt transitions.
+
+---
+
+# Home Page
+
+Create an impressive landing page.
+
+Sections
+
+Hero
+
+Featured Tutorials
+
+Latest Tutorials
+
+Featured Projects
+
+Popular Categories
+
+Newsletter
+
+Footer
+
+Hero contains
+
+Large title
+
+Subtitle
+
+Primary CTA
+
+Secondary CTA
+
+Background illustration
+
+Soft gradient
+
+Floating shapes
+
+---
+
+# Projects Page
+
+Display projects using beautiful cards.
+
+Each project card contains
+
+Image
+
+Title
+
+Description
+
+Technology tags
+
+GitHub button
+
+Live Demo button
+
+Hover animation
+
+Filtering by technology is supported.
+
+---
+
+# Contact Page
+
+Beautiful contact page.
+
+Contains
+
+Profile section
+
+Email
+
+Social icons
+
+Contact form
+
+FAQ
+
+Map placeholder
+
+Everything responsive.
+
+---
+
+# Search
+
+Global search.
+
+Searches
+
+Titles
+
+Descriptions
+
+Content
+
+Categories
+
+Instant results.
+
+---
+
+# Logo
+
+Create a creative custom text logo.
+
+Brand name
+
+InfoArt
+
+Requirements
+
+Modern
+
+Unique
+
+Minimal
+
+Memorable
+
+Looks premium.
+
+Do NOT use generic fonts.
+
+Use creative lettering.
+
+Can include subtle geometric styling.
+
+---
+
+# Color Palette
+
+Create a luxurious pearlescent aesthetic.
+
+Primary background
+
+Soft pearlescent white
+
+Secondary
+
+Pearl blue
+
+Lavender
+
+Very light cyan
+
+Silver
+
+Light iridescent gradients
+
+Cards
+
+Glassmorphism
+
+Soft transparency
+
+Backdrop blur
+
+Soft shadows
+
+Accent
+
+Blue-violet
+
+Teal
+
+Soft purple
+
+No harsh colors.
+
+No saturated gradients.
+
+Everything should feel elegant.
+
+---
+
+# Design Language
+
+Large spacing
+
+Rounded corners
+
+Premium shadows
+
+Glass panels
+
+Soft gradients
+
+Elegant borders
+
+Floating effects
+
+Minimal icons
+
+Excellent typography
+
+Modern cards
+
+No clutter.
+
+---
+
+# Animations
+
+Every animation must be slow, elegant and smooth.
+
+Never abrupt.
+
+Examples
+
+Hover
+
+250–500ms
+
+Dropdown
+
+400–600ms
+
+Cards
+
+Slow elevation
+
+Buttons
+
+Soft glow
+
+Underline animation
+
+Mega menu
+
+Slow fade
+
+Soft slide
+
+Images
+
+Gentle zoom
+
+Page transitions
+
+Fade
+
+Scrolling
+
+Smooth
+
+Use modern easing curves.
+
+Avoid fast transitions.
+
+---
+
+# Buttons
+
+Soft rounded corners.
+
+Subtle gradients.
+
+Beautiful hover.
+
+Gentle scaling.
+
+Soft shadow.
+
+Premium appearance.
+
+---
+
+# Typography
+
+Use premium Google Fonts.
+
+Example combinations
+
+Space Grotesk
+
+Inter
+
+Manrope
+
+Plus Jakarta Sans
+
+IBM Plex Sans
+
+Readable body text.
+
+Elegant headings.
+
+Excellent spacing.
+
+---
+
+# Footer
+
+Newsletter
+
+Quick Links
+
+Tutorial Categories
+
+Social Icons
+
+Copyright
+
+Back to Top button
+
+Beautiful background.
+
+---
+
+# Responsiveness
+
+Perfect on
+
+Desktop
+
+Tablet
+
+Mobile
+
+Ultra-wide monitors
+
+No layout breaking.
+
+---
+
+# Performance
+
+Optimized
+
+Responsive images
+
+Lazy loading
+
+Minimal JavaScript
+
+SEO optimized
+
+Accessible
+
+Semantic HTML
+
+Fast loading
+
+Lighthouse score above 95.
+
+---
+
+# SEO
+
+Generate
+
+Meta titles
+
+Descriptions
+
+Open Graph
+
+Twitter cards
+
+Canonical URLs
+
+Structured data
+
+Breadcrumbs
+
+RSS
+
+Sitemap
+
+---
+
+# Accessibility
+
+WCAG compliant.
+
+Keyboard navigation.
+
+Visible focus states.
+
+ARIA labels.
+
+High readability.
+
+---
+
+# Code Quality
+
+Organize code into reusable components.
+
+Document every major section.
+
+Use clean folder structure.
+
+No duplicated code.
+
+Easy to customize.
+
+---
+
+# Deliverable
+
+Produce a complete production-ready project with all files, layouts, components, stylesheets, scripts, configuration files, templates, assets, and documentation required to run the site. The architecture must support automatic discovery of Markdown files in each tutorial category so that adding a new `.md` file instantly publishes it on the correct language page without any additional configuration.
