@@ -16,8 +16,6 @@ Linear regression is the foundation of statistical modeling. In this tutorial, w
 
 ## Loading the Data
 
-First, load the necessary libraries and our dataset.
-
 \`\`\`R
 library(ggplot2)
 library(dplyr)
@@ -27,8 +25,6 @@ head(mtcars)
 \`\`\`
 
 ## Building the Model
-
-We predict miles per gallon (mpg) based on car weight (wt).
 
 \`\`\`R
 model <- lm(mpg ~ wt, data = mtcars)
@@ -40,11 +36,10 @@ summary(model)
 \`\`\`R
 ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point(color = "#38c8b8", size = 3) +
-  geom_smooth(method = "lm", color = "#7c6cfc", se = TRUE) +
+  geom_smooth(method = "lm", color = "#f97316", se = TRUE) +
   theme_minimal() +
   labs(title = "Effect of Car Weight on MPG",
-       x = "Weight (1000 lbs)",
-       y = "Miles Per Gallon")
+       x = "Weight (1000 lbs)", y = "Miles Per Gallon")
 \`\`\`
     `
   },
@@ -61,7 +56,7 @@ ggplot(mtcars, aes(x = wt, y = mpg)) +
     content: `
 # Data Manipulation with Pandas
 
-Pandas is the workhorse of data science in Python. Let's explore essential operations.
+Pandas is the workhorse of data science in Python.
 
 ## Basic Operations
 
@@ -74,7 +69,6 @@ df = pd.DataFrame({
     'Age': [25, np.nan, 35, 40],
     'Salary': [50000, 60000, 75000, np.nan]
 })
-
 print(df.head())
 \`\`\`
 
@@ -130,7 +124,7 @@ estimates store fixed
     content: `
 # Scala and Spark DataFrames
 
-Apache Spark provides an incredibly fast engine for large-scale data processing.
+Apache Spark provides a blazing-fast engine for large-scale data processing.
 
 ## Initialization
 
@@ -146,15 +140,10 @@ val spark = SparkSession.builder()
 ## Reading and Aggregating Data
 
 \`\`\`scala
-val df = spark.read
-  .option("header", "true")
-  .csv("s3://data-bucket/transactions.csv")
+val df = spark.read.option("header", "true").csv("s3://bucket/data.csv")
 
-val aggregated = df.groupBy("category")
-  .sum("amount")
-  .orderBy($"sum(amount)".desc)
-
-aggregated.show()
+val agg = df.groupBy("category").sum("amount").orderBy($"sum(amount)".desc)
+agg.show()
 \`\`\`
     `
   },
@@ -180,15 +169,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.ensemble import RandomForestClassifier
 
-numeric_features = ['age', 'income']
 numeric_transformer = Pipeline(steps=[
     ('imputer', SimpleImputer(strategy='median')),
     ('scaler', StandardScaler())
 ])
 
-categorical_features = ['city', 'education']
 categorical_transformer = Pipeline(steps=[
     ('imputer', SimpleImputer(strategy='constant', fill_value='missing')),
     ('onehot', OneHotEncoder(handle_unknown='ignore'))
@@ -209,18 +195,14 @@ categorical_transformer = Pipeline(steps=[
     content: `
 # Time Series with R
 
-Forecasting future values is a key skill. Let's use the forecast package.
-
-## Fitting an ARIMA Model
-
 \`\`\`R
 library(forecast)
 
 fit <- auto.arima(AirPassengers)
-predicted <- forecast(fit, h=12)
+predicted <- forecast(fit, h = 12)
 
 autoplot(predicted) +
-  labs(title="Air Passengers Forecast", x="Year", y="Passengers") +
+  labs(title = "Air Passengers Forecast", x = "Year", y = "Passengers") +
   theme_minimal()
 \`\`\`
     `
@@ -236,11 +218,7 @@ autoplot(predicted) +
     tags: ["Survival Analysis", "Cox Model"],
     featuredImage: "https://picsum.photos/800/400?random=7",
     content: `
-# Survival Analysis
-
-Understanding time-to-event data.
-
-## Cox Proportional Hazards
+# Survival Analysis in Stata
 
 \`\`\`stata
 stset time, failure(died)
@@ -262,23 +240,15 @@ sts graph, by(treatment_group)
     content: `
 # Spark Structured Streaming
 
-Real-time processing is essential for modern applications.
-
-## Reading from Kafka
-
 \`\`\`scala
-val df = spark
-  .readStream
+val df = spark.readStream
   .format("kafka")
-  .option("kafka.bootstrap.servers", "host1:port1,host2:port2")
-  .option("subscribe", "topic1")
+  .option("kafka.bootstrap.servers", "host1:9092")
+  .option("subscribe", "events")
   .load()
 
-df.selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)")
-  .writeStream
-  .format("console")
-  .start()
-  .awaitTermination()
+df.selectExpr("CAST(value AS STRING)")
+  .writeStream.format("console").start().awaitTermination()
 \`\`\`
     `
   },
@@ -290,14 +260,10 @@ df.selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)")
     description: "Fine-tune BERT and use HuggingFace Transformers for text classification, NER, and sentiment analysis.",
     readingTime: "18 min read",
     publishDate: "Jul 10, 2024",
-    tags: ["NLP", "Transformers", "BERT", "HuggingFace"],
+    tags: ["NLP", "Transformers", "BERT"],
     featuredImage: "https://picsum.photos/800/400?random=9",
     content: `
 # NLP with Transformers
-
-HuggingFace has made state-of-the-art NLP accessible to everyone.
-
-## Sentiment Analysis in 5 Lines
 
 \`\`\`python
 from transformers import pipeline
@@ -310,22 +276,6 @@ results = classifier([
     "I couldn't understand a word of it."
 ])
 print(results)
-\`\`\`
-
-## Fine-Tuning BERT for Text Classification
-
-\`\`\`python
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
-from torch.optim import AdamW
-import torch
-
-model_name = "bert-base-uncased"
-tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
-
-inputs = tokenizer("Hello, my dog is cute", return_tensors="pt")
-outputs = model(**inputs)
-logits = outputs.logits
 \`\`\`
     `
   },
@@ -342,42 +292,24 @@ logits = outputs.logits
     content: `
 # SQL Window Functions
 
-Window functions are among the most powerful tools in an analyst's SQL toolkit.
-
-## Running Totals with SUM OVER
+## Running Totals
 
 \`\`\`sql
 SELECT
   order_date,
   revenue,
-  SUM(revenue) OVER (
-    ORDER BY order_date
-    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-  ) AS running_total
+  SUM(revenue) OVER (ORDER BY order_date ROWS UNBOUNDED PRECEDING) AS running_total
 FROM orders;
 \`\`\`
 
-## Ranking with RANK and DENSE_RANK
+## LAG / LEAD for Period-over-Period
 
 \`\`\`sql
 SELECT
-  employee_id,
-  department,
-  salary,
-  RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank,
-  DENSE_RANK() OVER (ORDER BY salary DESC) AS global_rank
-FROM employees;
-\`\`\`
-
-## LAG and LEAD for Period-over-Period Analysis
-
-\`\`\`sql
-SELECT
-  month,
-  revenue,
-  LAG(revenue, 1) OVER (ORDER BY month) AS prev_month_revenue,
-  ROUND(100.0 * (revenue - LAG(revenue,1) OVER (ORDER BY month))
-        / NULLIF(LAG(revenue,1) OVER (ORDER BY month), 0), 2) AS pct_change
+  month, revenue,
+  LAG(revenue) OVER (ORDER BY month) AS prev_revenue,
+  ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))
+        / NULLIF(LAG(revenue) OVER (ORDER BY month), 0), 2) AS pct_change
 FROM monthly_revenue;
 \`\`\`
     `
@@ -395,37 +327,17 @@ FROM monthly_revenue;
     content: `
 # Interactive Visualization with Plotly
 
-Plotly Express makes beautiful interactive charts trivially easy.
-
-## Animated Scatter Plot
-
 \`\`\`python
 import plotly.express as px
 
 df = px.data.gapminder()
-
 fig = px.scatter(
     df, x="gdpPercap", y="lifeExp",
     animation_frame="year", animation_group="country",
     size="pop", color="continent", hover_name="country",
-    log_x=True, size_max=55,
-    range_x=[100, 100000], range_y=[25, 90],
-    title="GDP vs Life Expectancy (1952-2007)"
+    log_x=True, size_max=55, range_x=[100, 100000],
+    title="GDP vs Life Expectancy (1952–2007)"
 )
-fig.show()
-\`\`\`
-
-## Faceted Bar Chart
-
-\`\`\`python
-fig = px.bar(
-    df[df.year == 2007],
-    x="country", y="gdpPercap",
-    color="continent",
-    facet_col="continent",
-    title="GDP Per Capita by Country (2007)"
-)
-fig.update_xaxes(showticklabels=False)
 fig.show()
 \`\`\`
     `
@@ -438,51 +350,231 @@ fig.show()
     description: "Apply SQL to financial and quantitative workflows: returns, volatility, cohorts, and time-series metrics.",
     readingTime: "14 min read",
     publishDate: "Sep 05, 2024",
-    tags: ["SQL", "Quantitative", "Finance", "Analytics"],
+    tags: ["SQL", "Quantitative", "Finance"],
     featuredImage: "https://picsum.photos/800/400?random=12",
     content: `
 # SQL for Quantitative Analysis
 
-SQL isn't just for reports. It powers quantitative workflows at scale.
-
-## Daily Returns Calculation
+## Daily Returns
 
 \`\`\`sql
 WITH prices AS (
-  SELECT
-    ticker,
-    date,
-    close_price,
+  SELECT ticker, date, close_price,
     LAG(close_price) OVER (PARTITION BY ticker ORDER BY date) AS prev_close
   FROM stock_prices
 )
-SELECT
-  ticker,
-  date,
-  close_price,
+SELECT ticker, date,
   ROUND((close_price - prev_close) / NULLIF(prev_close, 0), 6) AS daily_return
-FROM prices
-WHERE prev_close IS NOT NULL;
+FROM prices WHERE prev_close IS NOT NULL;
+\`\`\`
+    `
+  },
+  {
+    id: "13",
+    title: "D3.js for Data Scientists",
+    slug: "d3js-for-data-scientists",
+    category: "JavaScript",
+    description: "Build custom interactive data visualizations from scratch using D3.js — scales, axes, transitions, and more.",
+    readingTime: "16 min read",
+    publishDate: "Oct 01, 2024",
+    tags: ["D3.js", "Data Visualization", "SVG"],
+    featuredImage: "https://picsum.photos/800/400?random=13",
+    content: `
+# D3.js for Data Scientists
+
+D3 gives you complete control over your visual output. No abstraction layers.
+
+## Setting up a Bar Chart
+
+\`\`\`javascript
+import * as d3 from "d3";
+
+const width = 600, height = 400;
+const margin = { top: 20, right: 30, bottom: 40, left: 50 };
+
+const svg = d3.select("#chart")
+  .append("svg")
+  .attr("width", width)
+  .attr("height", height);
+
+const data = [
+  { label: "R", value: 42 },
+  { label: "Python", value: 78 },
+  { label: "SQL", value: 65 },
+  { label: "Scala", value: 31 },
+];
+
+const x = d3.scaleBand()
+  .domain(data.map(d => d.label))
+  .range([margin.left, width - margin.right])
+  .padding(0.2);
+
+const y = d3.scaleLinear()
+  .domain([0, d3.max(data, d => d.value)])
+  .range([height - margin.bottom, margin.top]);
+
+svg.selectAll("rect")
+  .data(data)
+  .join("rect")
+  .attr("x", d => x(d.label))
+  .attr("y", d => y(d.value))
+  .attr("width", x.bandwidth())
+  .attr("height", d => y(0) - y(d.value))
+  .attr("fill", "#f97316")
+  .attr("rx", 6);
 \`\`\`
 
-## Rolling Volatility (30-day)
+## Adding Axes and Transitions
 
-\`\`\`sql
-WITH returns AS (
-  SELECT ticker, date,
-    (close_price - LAG(close_price) OVER (PARTITION BY ticker ORDER BY date))
-      / NULLIF(LAG(close_price) OVER (PARTITION BY ticker ORDER BY date), 0) AS ret
-  FROM stock_prices
-)
-SELECT
-  ticker, date,
-  STDDEV(ret) OVER (
-    PARTITION BY ticker
-    ORDER BY date
-    ROWS BETWEEN 29 PRECEDING AND CURRENT ROW
-  ) * SQRT(252) AS annualized_vol
-FROM returns;
+\`\`\`javascript
+svg.append("g")
+  .attr("transform", \`translate(0,\${height - margin.bottom})\`)
+  .call(d3.axisBottom(x));
+
+svg.append("g")
+  .attr("transform", \`translate(\${margin.left},0)\`)
+  .call(d3.axisLeft(y));
+
+// Animate bars in
+svg.selectAll("rect")
+  .attr("y", height - margin.bottom)
+  .attr("height", 0)
+  .transition().duration(800).ease(d3.easeCubicOut)
+  .attr("y", d => y(d.value))
+  .attr("height", d => y(0) - y(d.value));
 \`\`\`
+    `
+  },
+  {
+    id: "14",
+    title: "Observable Plot for Rapid Visualization",
+    slug: "observable-plot-rapid-visualization",
+    category: "JavaScript",
+    description: "Use Observable Plot to create elegant, expressive charts with minimal JavaScript — perfect for data exploration.",
+    readingTime: "8 min read",
+    publishDate: "Oct 18, 2024",
+    tags: ["Observable", "Data Visualization", "JavaScript"],
+    featuredImage: "https://picsum.photos/800/400?random=14",
+    content: `
+# Observable Plot
+
+Observable Plot is the fastest way to make expressive charts from data.
+
+## Line Chart with Confidence Band
+
+\`\`\`javascript
+import * as Plot from "@observablehq/plot";
+
+const chart = Plot.plot({
+  marks: [
+    Plot.areaY(data, {
+      x: "date", y1: "low", y2: "high",
+      fill: "#f97316", fillOpacity: 0.2
+    }),
+    Plot.lineY(data, {
+      x: "date", y: "close",
+      stroke: "#f97316", strokeWidth: 2
+    }),
+    Plot.ruleY([0])
+  ],
+  x: { type: "time" },
+  y: { grid: true }
+});
+
+document.getElementById("chart").append(chart);
+\`\`\`
+    `
+  },
+  {
+    id: "15",
+    title: "Tableau Calculated Fields & LOD Expressions",
+    slug: "tableau-calculated-fields-lod",
+    category: "Tableau",
+    description: "Master Tableau's Level of Detail expressions and calculated fields for advanced analytical dashboards.",
+    readingTime: "12 min read",
+    publishDate: "Nov 01, 2024",
+    tags: ["Tableau", "LOD", "Dashboard", "Analytics"],
+    featuredImage: "https://picsum.photos/800/400?random=15",
+    content: `
+# Tableau: Calculated Fields & LOD Expressions
+
+Level of Detail (LOD) expressions let you control aggregation scope independently of the view.
+
+## FIXED LOD — Sales by Customer Regardless of Date Filter
+
+\`\`\`tableau
+{ FIXED [Customer ID] : SUM([Sales]) }
+\`\`\`
+
+This computes total sales per customer across ALL dates, even if the view is filtered to a specific period.
+
+## INCLUDE LOD — Average Order Size per Product Category
+
+\`\`\`tableau
+{ INCLUDE [Order ID] : SUM([Sales]) }
+\`\`\`
+
+Then average this in the view to get average order value by category.
+
+## EXCLUDE LOD — Percent of Total
+
+\`\`\`tableau
+SUM([Sales]) / { EXCLUDE [Region] : SUM([Sales]) }
+\`\`\`
+
+Calculates each region's contribution to the grand total — ignoring the Region dimension in the denominator.
+
+## Practical Calculated Field: YoY Growth
+
+\`\`\`tableau
+(SUM([Sales]) - LOOKUP(SUM([Sales]), -1)) / ABS(LOOKUP(SUM([Sales]), -1))
+\`\`\`
+
+Use this as a table calculation along Year to show year-over-year growth rates.
+    `
+  },
+  {
+    id: "16",
+    title: "Building Tableau Story Points & Dashboard Actions",
+    slug: "tableau-story-points-dashboard-actions",
+    category: "Tableau",
+    description: "Design compelling data stories in Tableau using story points, filter actions, and URL actions for executive dashboards.",
+    readingTime: "10 min read",
+    publishDate: "Nov 15, 2024",
+    tags: ["Tableau", "Dashboard", "Storytelling"],
+    featuredImage: "https://picsum.photos/800/400?random=16",
+    content: `
+# Tableau Story Points & Dashboard Actions
+
+Story Points let you present a guided narrative through your data.
+
+## Setting Up Dashboard Filter Actions
+
+\`\`\`tableau
+Dashboard > Actions > Add Action > Filter
+Source: Sheet1
+Target: Sheet2, Sheet3
+Run action on: Select
+Clearing the selection: Show all values
+\`\`\`
+
+## URL Action for Drill-Through
+
+\`\`\`tableau
+Dashboard > Actions > Add Action > URL
+URL: https://your-app.com/details?id=<[Order ID]>
+\`\`\`
+
+## Story Point Structure
+
+Point 1: Executive KPI Overview
+  → Highlight cards: Revenue, Units, NPS
+Point 2: Regional Breakdown
+  → Map + bar chart with filter action
+Point 3: Trend Analysis
+  → Line chart with forecast + annotation
+Point 4: Anomaly Deep Dive
+  → Scatter plot with reference lines
     `
   }
 ];

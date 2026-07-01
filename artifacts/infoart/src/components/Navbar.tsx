@@ -8,12 +8,48 @@ const tutorialCategories = [
   { name: "R", href: "/tutorials/r", icon: "📊", desc: "Statistical computing & visualization" },
   { name: "Python", href: "/tutorials/python", icon: "🐍", desc: "Data science & machine learning" },
   { name: "SQL", href: "/tutorials/sql", icon: "🗃️", desc: "Analytical queries & data modeling" },
+  { name: "JavaScript", href: "/tutorials/javascript", icon: "⚡", desc: "Data viz & web analytics" },
+  { name: "Tableau", href: "/tutorials/tableau", icon: "📋", desc: "Visual analytics & dashboards" },
   { name: "Stata", href: "/tutorials/stata", icon: "📈", desc: "Econometrics & statistics" },
-  { name: "Scala", href: "/tutorials/scala", icon: "⚡", desc: "Big data & Apache Spark" },
+  { name: "Scala", href: "/tutorials/scala", icon: "🔥", desc: "Big data & Apache Spark" },
 ];
 
 interface NavbarProps {
   onSearchOpen: () => void;
+}
+
+/* BarChart logo icon */
+function LogoIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <defs>
+        <linearGradient id="bar-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#f97316" />
+          <stop offset="100%" stopColor="#a855f7" />
+        </linearGradient>
+      </defs>
+      {/* Bars: ascending left→right */}
+      <rect x="1"  y="18" width="5" height="8"  rx="1.5" fill="url(#bar-grad)" opacity="0.75" />
+      <rect x="8"  y="12" width="5" height="14" rx="1.5" fill="url(#bar-grad)" opacity="0.85" />
+      <rect x="15" y="7"  width="5" height="19" rx="1.5" fill="url(#bar-grad)" />
+      <rect x="22" y="2"  width="5" height="24" rx="1.5" fill="url(#bar-grad)" />
+    </svg>
+  );
+}
+
+/* Gradient logo text */
+function LogoText() {
+  return (
+    <span
+      className="text-2xl font-black tracking-tight bg-clip-text text-transparent"
+      style={{
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
+        backgroundImage: "linear-gradient(135deg, #f97316 0%, #ec4899 40%, #a855f7 70%, #6366f1 100%)",
+      }}
+    >
+      InfoArt
+    </span>
+  );
 }
 
 export default function Navbar({ onSearchOpen }: NavbarProps) {
@@ -40,12 +76,14 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
     { label: "About", href: "/about" },
     { label: "Projects", href: "/projects" },
     { label: "Big Data", href: "/big-data" },
-    { label: "Quantitative", href: "/quantitative" },
+    { label: "Quant", href: "/quantitative" },
     { label: "Contact", href: "/contact" },
   ];
 
   const isActive = (href: string) =>
     href === "/" ? location === "/" : location.startsWith(href);
+
+  const isTutorialsActive = location.startsWith("/tutorials");
 
   return (
     <nav
@@ -57,107 +95,139 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/">
-          <span className="flex items-center gap-0.5 cursor-pointer flex-shrink-0" data-testid="logo">
-            <span
-              className="text-2xl font-black tracking-tight"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              <span className="text-primary">I</span>
-              <span className="text-foreground">nfo</span>
-              <span className="text-primary">A</span>
-              <span className="text-foreground">rt</span>
-            </span>
+          <span className="flex items-center gap-2 cursor-pointer flex-shrink-0" data-testid="logo">
+            <LogoIcon />
+            <LogoText />
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-0.5">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href}>
-              <span
-                className={`px-3 py-2 rounded-xl text-sm font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
-                  isActive(link.href)
-                    ? "text-primary bg-primary/10"
-                    : "text-foreground/70 hover:text-foreground hover:bg-secondary"
-                }`}
-                data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                {link.label}
-              </span>
-            </Link>
-          ))}
-
-          {/* Tutorials with Mega Menu */}
+        {/* Desktop Nav — Capsule pill container */}
+        <div className="hidden lg:flex items-center">
           <div
-            className="relative"
-            ref={megaRef}
-            onMouseEnter={() => setMegaOpen(true)}
-            onMouseLeave={() => setMegaOpen(false)}
+            className="flex items-center p-1 rounded-full gap-0.5"
+            style={{
+              background: "linear-gradient(135deg, rgba(249,115,22,0.12) 0%, rgba(168,85,247,0.12) 100%)",
+              border: "1px solid rgba(249,115,22,0.2)",
+              backdropFilter: "blur(12px)",
+            }}
           >
-            <span
-              className={`flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-300 cursor-pointer select-none ${
-                location.startsWith("/tutorials")
-                  ? "text-primary bg-primary/10"
-                  : "text-foreground/70 hover:text-foreground hover:bg-secondary"
-              }`}
-              data-testid="nav-tutorials"
-            >
-              Tutorials
-              <ChevronDown
-                size={13}
-                className={`transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
-              />
-            </span>
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link key={link.href} href={link.href}>
+                  <motion.span
+                    layout
+                    className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap block ${
+                      active
+                        ? "text-white shadow-lg"
+                        : "text-foreground/70 hover:text-foreground"
+                    }`}
+                    style={
+                      active
+                        ? {
+                            background:
+                              "linear-gradient(135deg, #f97316 0%, #ec4899 50%, #a855f7 100%)",
+                            boxShadow: "0 4px 16px rgba(249,115,22,0.35)",
+                          }
+                        : {}
+                    }
+                    data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  >
+                    {link.label}
+                  </motion.span>
+                </Link>
+              );
+            })}
 
-            <AnimatePresence>
-              {megaOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute top-full right-0 mt-3 w-72 glass-panel rounded-2xl p-3 shadow-2xl border border-white/20"
-                >
-                  <div className="mb-2 pb-2 border-b border-border px-1">
-                    <Link href="/tutorials">
-                      <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider hover:text-primary transition-colors cursor-pointer" data-testid="all-tutorials-link">
-                        All Tutorials →
-                      </span>
-                    </Link>
-                  </div>
-                  <div className="space-y-0.5">
-                    {tutorialCategories.map((cat) => (
-                      <Link key={cat.name} href={cat.href}>
-                        <motion.div
-                          whileHover={{ x: 2 }}
-                          transition={{ duration: 0.15 }}
-                          className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-secondary/80 transition-all duration-200 cursor-pointer group"
-                          data-testid={`mega-menu-${cat.name.toLowerCase()}`}
+            {/* Tutorials dropdown inside capsule */}
+            <div
+              className="relative"
+              ref={megaRef}
+              onMouseEnter={() => setMegaOpen(true)}
+              onMouseLeave={() => setMegaOpen(false)}
+            >
+              <motion.span
+                layout
+                className={`flex items-center gap-1 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer select-none whitespace-nowrap ${
+                  isTutorialsActive
+                    ? "text-white shadow-lg"
+                    : "text-foreground/70 hover:text-foreground"
+                }`}
+                style={
+                  isTutorialsActive
+                    ? {
+                        background:
+                          "linear-gradient(135deg, #f97316 0%, #ec4899 50%, #a855f7 100%)",
+                        boxShadow: "0 4px 16px rgba(249,115,22,0.35)",
+                      }
+                    : {}
+                }
+                data-testid="nav-tutorials"
+              >
+                Tutorials
+                <ChevronDown
+                  size={13}
+                  className={`transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
+                />
+              </motion.span>
+
+              <AnimatePresence>
+                {megaOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 10, scale: 0.97 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute top-full right-0 mt-3 w-72 rounded-2xl p-3 shadow-2xl border border-orange-200/20"
+                    style={{
+                      background: "rgba(255,255,255,0.92)",
+                      backdropFilter: "blur(20px)",
+                      boxShadow: "0 20px 60px rgba(249,115,22,0.15), 0 4px 20px rgba(0,0,0,0.1)",
+                    }}
+                  >
+                    <div className="mb-2 pb-2 border-b border-orange-100 px-1">
+                      <Link href="/tutorials">
+                        <span
+                          className="text-xs font-bold uppercase tracking-wider cursor-pointer bg-clip-text text-transparent"
+                          style={{ backgroundImage: "linear-gradient(90deg, #f97316, #a855f7)" }}
+                          data-testid="all-tutorials-link"
                         >
-                          <span className="text-lg flex-shrink-0 w-7 text-center">{cat.icon}</span>
-                          <div className="min-w-0">
-                            <div className="text-sm font-semibold group-hover:text-primary transition-colors">
-                              {cat.name}
-                            </div>
-                            <div className="text-xs text-muted-foreground truncate">
-                              {cat.desc}
-                            </div>
-                          </div>
-                        </motion.div>
+                          All Tutorials →
+                        </span>
                       </Link>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    </div>
+                    <div className="space-y-0.5">
+                      {tutorialCategories.map((cat) => (
+                        <Link key={cat.name} href={cat.href}>
+                          <motion.div
+                            whileHover={{ x: 3, backgroundColor: "rgba(249,115,22,0.06)" }}
+                            transition={{ duration: 0.15 }}
+                            className="flex items-center gap-3 p-2.5 rounded-xl transition-all duration-200 cursor-pointer group"
+                            data-testid={`mega-menu-${cat.name.toLowerCase()}`}
+                          >
+                            <span className="text-lg flex-shrink-0 w-7 text-center">{cat.icon}</span>
+                            <div className="min-w-0">
+                              <div className="text-sm font-semibold text-gray-800 group-hover:text-orange-500 transition-colors">
+                                {cat.name}
+                              </div>
+                              <div className="text-xs text-gray-500 truncate">{cat.desc}</div>
+                            </div>
+                          </motion.div>
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 
-        {/* Icons */}
+        {/* Right icons */}
         <div className="hidden lg:flex items-center gap-1 flex-shrink-0">
           <button
             onClick={onSearchOpen}
-            className="p-2 rounded-xl text-foreground/70 hover:text-foreground hover:bg-secondary transition-all duration-300 cursor-pointer"
+            className="p-2 rounded-xl text-foreground/70 hover:text-foreground hover:bg-orange-50/50 transition-all duration-300 cursor-pointer"
             data-testid="search-button"
           >
             <Search size={17} />
@@ -166,14 +236,14 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="p-2 rounded-xl text-foreground/70 hover:text-foreground hover:bg-secondary transition-all duration-300"
+            className="p-2 rounded-xl text-foreground/70 hover:text-foreground hover:bg-orange-50/50 transition-all duration-300"
             data-testid="github-nav-link"
           >
             <Github size={17} />
           </a>
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl text-foreground/70 hover:text-foreground hover:bg-secondary transition-all duration-300 cursor-pointer"
+            className="p-2 rounded-xl text-foreground/70 hover:text-foreground hover:bg-orange-50/50 transition-all duration-300 cursor-pointer"
             data-testid="theme-toggle"
           >
             {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
@@ -204,19 +274,23 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span
-                    className={`block px-4 py-3 rounded-xl transition-colors cursor-pointer font-medium ${
+                    className={`block px-4 py-3 rounded-xl transition-colors cursor-pointer font-semibold text-sm ${
                       isActive(link.href)
-                        ? "text-primary bg-primary/10"
-                        : "hover:bg-secondary"
+                        ? "text-white"
+                        : "text-foreground/70 hover:text-foreground hover:bg-secondary"
                     }`}
-                    data-testid={`mobile-nav-${link.label.toLowerCase()}`}
+                    style={
+                      isActive(link.href)
+                        ? { background: "linear-gradient(135deg, #f97316, #a855f7)" }
+                        : {}
+                    }
                   >
                     {link.label}
                   </span>
                 </Link>
               ))}
               <Link href="/tutorials">
-                <span className="block px-4 py-3 rounded-xl hover:bg-secondary transition-colors cursor-pointer font-medium">
+                <span className="block px-4 py-3 rounded-xl hover:bg-secondary transition-colors cursor-pointer font-semibold text-sm">
                   Tutorials
                 </span>
               </Link>
@@ -231,10 +305,10 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                 ))}
               </div>
               <div className="flex items-center gap-3 pt-3 px-4 border-t border-border mt-2">
-                <button onClick={onSearchOpen} className="p-2 rounded-xl hover:bg-secondary transition-colors cursor-pointer" data-testid="mobile-search-button">
+                <button onClick={onSearchOpen} className="p-2 rounded-xl hover:bg-secondary transition-colors cursor-pointer">
                   <Search size={18} />
                 </button>
-                <button onClick={toggleTheme} className="p-2 rounded-xl hover:bg-secondary transition-colors cursor-pointer" data-testid="mobile-theme-toggle">
+                <button onClick={toggleTheme} className="p-2 rounded-xl hover:bg-secondary transition-colors cursor-pointer">
                   {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
                 </button>
                 <a href="https://github.com" target="_blank" rel="noreferrer" className="p-2 rounded-xl hover:bg-secondary transition-colors">
