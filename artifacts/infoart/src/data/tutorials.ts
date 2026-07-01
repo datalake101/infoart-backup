@@ -12,36 +12,30 @@ export const tutorials = [
     content: `
 # Linear Regression in R
 
-Linear regression is the foundation of statistical modeling. In this tutorial, we will explore how to build a model, visualize the results, and interpret the coefficients.
+Linear regression is the foundation of statistical modeling. In this tutorial, we explore how to build a model, visualize the results, and interpret the coefficients.
 
 ## Loading the Data
 
-First, we need to load the necessary libraries and our dataset.
+First, load the necessary libraries and our dataset.
 
 \`\`\`R
 library(ggplot2)
 library(dplyr)
 
-# Load the mtcars dataset
 data(mtcars)
 head(mtcars)
 \`\`\`
 
 ## Building the Model
 
-We will predict miles per gallon (\`mpg\`) based on the weight of the car (\`wt\`).
+We predict miles per gallon (mpg) based on car weight (wt).
 
 \`\`\`R
-# Fit linear model
 model <- lm(mpg ~ wt, data = mtcars)
-
-# Summary of the model
 summary(model)
 \`\`\`
 
 ## Visualizing with ggplot2
-
-A good data scientist always visualizes their data.
 
 \`\`\`R
 ggplot(mtcars, aes(x = wt, y = mpg)) +
@@ -67,7 +61,7 @@ ggplot(mtcars, aes(x = wt, y = mpg)) +
     content: `
 # Data Manipulation with Pandas
 
-Pandas is the workhorse of data science in Python. Let's look at some essential operations.
+Pandas is the workhorse of data science in Python. Let's explore essential operations.
 
 ## Basic Operations
 
@@ -75,7 +69,6 @@ Pandas is the workhorse of data science in Python. Let's look at some essential 
 import pandas as pd
 import numpy as np
 
-# Create a sample dataframe
 df = pd.DataFrame({
     'Name': ['Alice', 'Bob', 'Charlie', 'David'],
     'Age': [25, np.nan, 35, 40],
@@ -87,13 +80,8 @@ print(df.head())
 
 ## Handling Missing Values
 
-Handling missing data is crucial for clean models.
-
 \`\`\`python
-# Fill missing age with median
 df['Age'] = df['Age'].fillna(df['Age'].median())
-
-# Drop rows with missing salary
 df = df.dropna(subset=['Salary'])
 print(df)
 \`\`\`
@@ -112,25 +100,19 @@ print(df)
     content: `
 # Panel Data Models in Stata
 
-Panel data allows us to control for unobserved heterogeneity. 
+Panel data allows us to control for unobserved heterogeneity.
 
 ## Setting up the Panel
 
 \`\`\`stata
-* Load the dataset
 use http://www.stata-press.com/data/r13/nlswork, clear
-
-* Declare panel data structure
 xtset idcode year
 \`\`\`
 
 ## Fixed Effects Model
 
 \`\`\`stata
-* Run fixed effects regression
 xtreg ln_wage age ttl_exp tenure, fe
-
-* Store estimates
 estimates store fixed
 \`\`\`
     `
@@ -140,7 +122,7 @@ estimates store fixed
     title: "Big Data Processing with Scala & Spark",
     slug: "big-data-processing-scala-spark",
     category: "Scala",
-    description: "Scale your data pipelines using Apache Spark and Scala DataFrames.",
+    description: "Scale your data pipelines using Apache Spark and Scala DataFrames for petabyte-scale analytics.",
     readingTime: "10 min read",
     publishDate: "Feb 22, 2024",
     tags: ["Spark", "Big Data", "DataFrames"],
@@ -168,7 +150,6 @@ val df = spark.read
   .option("header", "true")
   .csv("s3://data-bucket/transactions.csv")
 
-// Group by category and sum
 val aggregated = df.groupBy("category")
   .sum("amount")
   .orderBy($"sum(amount)".desc)
@@ -220,7 +201,7 @@ categorical_transformer = Pipeline(steps=[
     title: "Time Series Forecasting in R",
     slug: "time-series-forecasting-in-r",
     category: "R",
-    description: "A practical introduction to ARIMA models and time series analysis in R.",
+    description: "A practical introduction to ARIMA models and time series analysis using the forecast package in R.",
     readingTime: "11 min read",
     publishDate: "Apr 05, 2024",
     tags: ["Time Series", "ARIMA", "Forecasting"],
@@ -228,20 +209,16 @@ categorical_transformer = Pipeline(steps=[
     content: `
 # Time Series with R
 
-Forecasting future values is a key skill. Let's use the \`forecast\` package.
+Forecasting future values is a key skill. Let's use the forecast package.
 
 ## Fitting an ARIMA Model
 
 \`\`\`R
 library(forecast)
 
-# Fit auto.arima
 fit <- auto.arima(AirPassengers)
-
-# Forecast next 12 periods
 predicted <- forecast(fit, h=12)
 
-# Plot
 autoplot(predicted) +
   labs(title="Air Passengers Forecast", x="Year", y="Passengers") +
   theme_minimal()
@@ -253,7 +230,7 @@ autoplot(predicted) +
     title: "Survival Analysis in Stata",
     slug: "survival-analysis-stata",
     category: "Stata",
-    description: "Model time-to-event data using Cox proportional hazards models.",
+    description: "Model time-to-event data using Cox proportional hazards models and Kaplan-Meier curves.",
     readingTime: "16 min read",
     publishDate: "May 14, 2024",
     tags: ["Survival Analysis", "Cox Model"],
@@ -266,13 +243,8 @@ Understanding time-to-event data.
 ## Cox Proportional Hazards
 
 \`\`\`stata
-* Declare survival data
 stset time, failure(died)
-
-* Run Cox model
 stcox age treatment_group
-
-* Plot survival curve
 sts graph, by(treatment_group)
 \`\`\`
     `
@@ -282,7 +254,7 @@ sts graph, by(treatment_group)
     title: "Streaming Data with Spark Structured Streaming",
     slug: "streaming-data-spark",
     category: "Scala",
-    description: "Process real-time data streams using Spark Structured Streaming and Kafka.",
+    description: "Process real-time data streams using Spark Structured Streaming and Kafka integration.",
     readingTime: "13 min read",
     publishDate: "Jun 02, 2024",
     tags: ["Streaming", "Kafka", "Spark"],
@@ -307,6 +279,209 @@ df.selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)")
   .format("console")
   .start()
   .awaitTermination()
+\`\`\`
+    `
+  },
+  {
+    id: "9",
+    title: "NLP with Transformers in Python",
+    slug: "nlp-transformers-python",
+    category: "Python",
+    description: "Fine-tune BERT and use HuggingFace Transformers for text classification, NER, and sentiment analysis.",
+    readingTime: "18 min read",
+    publishDate: "Jul 10, 2024",
+    tags: ["NLP", "Transformers", "BERT", "HuggingFace"],
+    featuredImage: "https://picsum.photos/800/400?random=9",
+    content: `
+# NLP with Transformers
+
+HuggingFace has made state-of-the-art NLP accessible to everyone.
+
+## Sentiment Analysis in 5 Lines
+
+\`\`\`python
+from transformers import pipeline
+
+classifier = pipeline("sentiment-analysis",
+                       model="distilbert-base-uncased-finetuned-sst-2-english")
+
+results = classifier([
+    "This tutorial is absolutely fantastic!",
+    "I couldn't understand a word of it."
+])
+print(results)
+\`\`\`
+
+## Fine-Tuning BERT for Text Classification
+
+\`\`\`python
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from torch.optim import AdamW
+import torch
+
+model_name = "bert-base-uncased"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+
+inputs = tokenizer("Hello, my dog is cute", return_tensors="pt")
+outputs = model(**inputs)
+logits = outputs.logits
+\`\`\`
+    `
+  },
+  {
+    id: "10",
+    title: "Advanced SQL Window Functions",
+    slug: "advanced-sql-window-functions",
+    category: "SQL",
+    description: "Master RANK, LAG, LEAD, and running totals to unlock powerful analytical queries in SQL.",
+    readingTime: "10 min read",
+    publishDate: "Aug 01, 2024",
+    tags: ["SQL", "Analytics", "Window Functions"],
+    featuredImage: "https://picsum.photos/800/400?random=10",
+    content: `
+# SQL Window Functions
+
+Window functions are among the most powerful tools in an analyst's SQL toolkit.
+
+## Running Totals with SUM OVER
+
+\`\`\`sql
+SELECT
+  order_date,
+  revenue,
+  SUM(revenue) OVER (
+    ORDER BY order_date
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+  ) AS running_total
+FROM orders;
+\`\`\`
+
+## Ranking with RANK and DENSE_RANK
+
+\`\`\`sql
+SELECT
+  employee_id,
+  department,
+  salary,
+  RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank,
+  DENSE_RANK() OVER (ORDER BY salary DESC) AS global_rank
+FROM employees;
+\`\`\`
+
+## LAG and LEAD for Period-over-Period Analysis
+
+\`\`\`sql
+SELECT
+  month,
+  revenue,
+  LAG(revenue, 1) OVER (ORDER BY month) AS prev_month_revenue,
+  ROUND(100.0 * (revenue - LAG(revenue,1) OVER (ORDER BY month))
+        / NULLIF(LAG(revenue,1) OVER (ORDER BY month), 0), 2) AS pct_change
+FROM monthly_revenue;
+\`\`\`
+    `
+  },
+  {
+    id: "11",
+    title: "Interactive Data Visualization with Plotly",
+    slug: "interactive-data-visualization-plotly",
+    category: "Python",
+    description: "Build publication-quality interactive charts, dashboards, and animated plots using Plotly Express.",
+    readingTime: "9 min read",
+    publishDate: "Aug 20, 2024",
+    tags: ["Data Visualization", "Plotly", "Dashboard"],
+    featuredImage: "https://picsum.photos/800/400?random=11",
+    content: `
+# Interactive Visualization with Plotly
+
+Plotly Express makes beautiful interactive charts trivially easy.
+
+## Animated Scatter Plot
+
+\`\`\`python
+import plotly.express as px
+
+df = px.data.gapminder()
+
+fig = px.scatter(
+    df, x="gdpPercap", y="lifeExp",
+    animation_frame="year", animation_group="country",
+    size="pop", color="continent", hover_name="country",
+    log_x=True, size_max=55,
+    range_x=[100, 100000], range_y=[25, 90],
+    title="GDP vs Life Expectancy (1952-2007)"
+)
+fig.show()
+\`\`\`
+
+## Faceted Bar Chart
+
+\`\`\`python
+fig = px.bar(
+    df[df.year == 2007],
+    x="country", y="gdpPercap",
+    color="continent",
+    facet_col="continent",
+    title="GDP Per Capita by Country (2007)"
+)
+fig.update_xaxes(showticklabels=False)
+fig.show()
+\`\`\`
+    `
+  },
+  {
+    id: "12",
+    title: "SQL for Quantitative Analysis",
+    slug: "sql-for-quantitative-analysis",
+    category: "SQL",
+    description: "Apply SQL to financial and quantitative workflows: returns, volatility, cohorts, and time-series metrics.",
+    readingTime: "14 min read",
+    publishDate: "Sep 05, 2024",
+    tags: ["SQL", "Quantitative", "Finance", "Analytics"],
+    featuredImage: "https://picsum.photos/800/400?random=12",
+    content: `
+# SQL for Quantitative Analysis
+
+SQL isn't just for reports. It powers quantitative workflows at scale.
+
+## Daily Returns Calculation
+
+\`\`\`sql
+WITH prices AS (
+  SELECT
+    ticker,
+    date,
+    close_price,
+    LAG(close_price) OVER (PARTITION BY ticker ORDER BY date) AS prev_close
+  FROM stock_prices
+)
+SELECT
+  ticker,
+  date,
+  close_price,
+  ROUND((close_price - prev_close) / NULLIF(prev_close, 0), 6) AS daily_return
+FROM prices
+WHERE prev_close IS NOT NULL;
+\`\`\`
+
+## Rolling Volatility (30-day)
+
+\`\`\`sql
+WITH returns AS (
+  SELECT ticker, date,
+    (close_price - LAG(close_price) OVER (PARTITION BY ticker ORDER BY date))
+      / NULLIF(LAG(close_price) OVER (PARTITION BY ticker ORDER BY date), 0) AS ret
+  FROM stock_prices
+)
+SELECT
+  ticker, date,
+  STDDEV(ret) OVER (
+    PARTITION BY ticker
+    ORDER BY date
+    ROWS BETWEEN 29 PRECEDING AND CURRENT ROW
+  ) * SQRT(252) AS annualized_vol
+FROM returns;
 \`\`\`
     `
   }

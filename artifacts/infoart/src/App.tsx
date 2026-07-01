@@ -7,10 +7,13 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import SearchOverlay from "@/components/SearchOverlay";
 import Home from "@/pages/Home";
+import About from "@/pages/About";
 import Tutorials from "@/pages/Tutorials";
 import TutorialCategory from "@/pages/TutorialCategory";
 import TutorialArticle from "@/pages/TutorialArticle";
 import Projects from "@/pages/Projects";
+import BigData from "@/pages/BigData";
+import QuantAnalysis from "@/pages/QuantAnalysis";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
 
@@ -26,18 +29,17 @@ function Router() {
 
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/about" component={About} />
         <Route path="/tutorials" component={Tutorials} />
         <Route path="/tutorials/:category">
-          {(params) => {
-            return <TutorialCategory category={params.category} />;
-          }}
+          {(params) => <TutorialCategory category={params.category} />}
         </Route>
         <Route path="/tutorials/:category/:slug">
-          {(params) => (
-            <TutorialArticle category={params.category} slug={params.slug} />
-          )}
+          {(params) => <TutorialArticle category={params.category} slug={params.slug} />}
         </Route>
         <Route path="/projects" component={Projects} />
+        <Route path="/big-data" component={BigData} />
+        <Route path="/quantitative" component={QuantAnalysis} />
         <Route path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>

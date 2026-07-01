@@ -5,7 +5,7 @@ import { tutorials } from "@/data/tutorials";
 import TutorialCard from "@/components/TutorialCard";
 import Footer from "@/components/Footer";
 
-const CATEGORIES = ["All", "R", "Python", "Stata", "Scala"];
+const CATEGORIES = ["All", "R", "Python", "SQL", "Stata", "Scala"];
 
 const stagger = {
   hidden: {},
@@ -56,7 +56,7 @@ export default function Tutorials() {
               All Tutorials
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
-              Deep-dive guides on R, Python, Stata, and Scala — from fundamentals to production-ready techniques.
+              Deep-dive guides on R, Python, SQL, Stata, and Scala — from fundamentals to production-ready techniques.
             </p>
 
             {/* Search */}
@@ -117,10 +117,10 @@ export default function Tutorials() {
               variants={stagger}
               initial="hidden"
               animate="show"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
             >
               {filtered.map((t) => (
-                <motion.div key={t.id} variants={fadeUp}>
+                <motion.div key={t.id} variants={fadeUp} className="h-full">
                   <TutorialCard tutorial={t} />
                 </motion.div>
               ))}

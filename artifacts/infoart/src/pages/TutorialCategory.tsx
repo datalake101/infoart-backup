@@ -7,9 +7,10 @@ import Footer from "@/components/Footer";
 
 const CATEGORY_META: Record<string, { icon: string; desc: string; color: string }> = {
   r: { icon: "📊", desc: "Statistical computing, data visualization, and machine learning with R.", color: "from-blue-500/15 to-indigo-500/5" },
-  python: { icon: "🐍", desc: "Data science, machine learning, and AI engineering with Python.", color: "from-yellow-500/15 to-orange-500/5" },
+  python: { icon: "🐍", desc: "Data science, machine learning, NLP, and AI engineering with Python.", color: "from-yellow-500/15 to-orange-500/5" },
   stata: { icon: "📈", desc: "Econometrics, panel data analysis, and statistical modeling in Stata.", color: "from-purple-500/15 to-violet-500/5" },
   scala: { icon: "⚡", desc: "Big data engineering, Apache Spark, and distributed computing in Scala.", color: "from-red-500/15 to-rose-500/5" },
+  sql: { icon: "🗃️", desc: "Advanced SQL for analytics, window functions, quantitative metrics, and data modeling.", color: "from-emerald-500/15 to-teal-500/5" },
 };
 
 const stagger = {
@@ -28,7 +29,8 @@ interface Props {
 export default function TutorialCategory({ category }: Props) {
   const categoryKey = category.toLowerCase();
   const meta = CATEGORY_META[categoryKey];
-  const displayName = category.charAt(0).toUpperCase() + category.slice(1);
+  const displayName = category.charAt(0).toUpperCase() + category.slice(1).toUpperCase().slice(0, -1) + category.slice(-1).toLowerCase();
+  const prettyName = categoryKey === "sql" ? "SQL" : category.charAt(0).toUpperCase() + category.slice(1);
   const categoryTutorials = tutorials.filter((t) => t.category.toLowerCase() === categoryKey);
 
   if (!meta) {
@@ -66,7 +68,7 @@ export default function TutorialCategory({ category }: Props) {
               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               data-testid="category-title"
             >
-              {displayName}
+              {prettyName}
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed mb-4">
               {meta.desc}
@@ -90,10 +92,10 @@ export default function TutorialCategory({ category }: Props) {
               variants={stagger}
               initial="hidden"
               animate="show"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
             >
               {categoryTutorials.map((t) => (
-                <motion.div key={t.id} variants={fadeUp}>
+                <motion.div key={t.id} variants={fadeUp} className="h-full">
                   <TutorialCard tutorial={t} />
                 </motion.div>
               ))}

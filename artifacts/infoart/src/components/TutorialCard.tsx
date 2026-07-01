@@ -19,6 +19,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   Python: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300",
   Stata: "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300",
   Scala: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
+  SQL: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
 };
 
 export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
@@ -26,12 +27,12 @@ export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="group"
+      className="group h-full"
       data-testid={`tutorial-card-${tutorial.id}`}
     >
       <Link href={`/tutorials/${tutorial.category.toLowerCase()}/${tutorial.slug}`}>
         <div className="glass-card rounded-2xl overflow-hidden cursor-pointer h-full flex flex-col">
-          <div className="relative overflow-hidden h-48">
+          <div className="relative overflow-hidden h-48 flex-shrink-0">
             <img
               src={tutorial.featuredImage}
               alt={tutorial.title}
@@ -58,7 +59,7 @@ export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
                 {tutorial.publishDate}
               </span>
             </div>
-            <h3 className="font-bold text-lg leading-snug mb-2 group-hover:text-primary transition-colors duration-300">
+            <h3 className="font-bold text-base leading-snug mb-2 group-hover:text-primary transition-colors duration-300 line-clamp-2">
               {tutorial.title}
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed flex-1">
