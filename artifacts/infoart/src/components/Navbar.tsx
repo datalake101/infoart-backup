@@ -96,21 +96,23 @@ function LogoText() {
 }
 
 const NAV_BG = {
-  background: "linear-gradient(135deg, rgba(101,91,14,0.96) 0%, rgba(133,118,18,0.96) 45%, rgba(155,138,30,0.96) 100%)",
-  border: "1px solid rgba(255,220,80,0.18)",
+  background: "#76944C",
+  border: "1px solid rgba(200,218,166,0.3)",
   backdropFilter: "blur(16px)",
   WebkitBackdropFilter: "blur(16px)",
+  boxShadow: "0 4px 20px rgba(118,148,76,0.3), inset 0 1px 0 rgba(200,218,166,0.2)",
 };
 
+/* ── Active capsule: #C8DAA6 with crafted emboss ── */
 const ACTIVE_PILL_STYLE: React.CSSProperties = {
-  background: "linear-gradient(180deg, #ffffff 0%, #f3f3ee 100%)",
+  background: "linear-gradient(180deg, #d6e8b4 0%, #C8DAA6 60%, #bccf98 100%)",
   boxShadow: [
-    "inset 0 1px 0 rgba(255,255,255,1)",
-    "inset 0 -2px 0 rgba(0,0,0,0.08)",
-    "inset 2px 0 0 rgba(255,255,255,0.6)",
-    "inset -2px 0 0 rgba(0,0,0,0.05)",
-    "0 2px 10px rgba(0,0,0,0.18)",
-    "0 1px 3px rgba(0,0,0,0.12)",
+    "inset 0 1px 0 rgba(255,255,255,0.75)",
+    "inset 0 -2px 0 rgba(0,0,0,0.1)",
+    "inset 2px 0 0 rgba(255,255,255,0.5)",
+    "inset -2px 0 0 rgba(0,0,0,0.06)",
+    "0 2px 8px rgba(0,0,0,0.15)",
+    "0 1px 3px rgba(0,0,0,0.1)",
   ].join(", "),
 };
 
