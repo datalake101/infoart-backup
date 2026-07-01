@@ -44,8 +44,8 @@ export default function About() {
             animate="show"
             className="flex flex-col md:flex-row items-center md:items-start gap-10"
           >
-            {/* Profile Image */}
-            <motion.div variants={fadeUp} className="flex-shrink-0">
+            {/* Profile Image — top of circle aligns with h1 title (offset past "About Me" label) */}
+            <motion.div variants={fadeUp} className="flex-shrink-0 md:mt-8">
               <div className="relative">
                 <div
                   className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl bg-secondary/40 flex items-center justify-center"

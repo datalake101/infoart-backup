@@ -14,39 +14,87 @@ const tutorialCategories = [
   { name: "Scala",      href: "/tutorials/scala",      icon: "🔥", desc: "Big data & Apache Spark" },
 ];
 
-/* ── Bar-chart logo icon ── */
+/* ──────────────────────────────────────────────
+   LOGO: Data-constellation mark
+   Five nodes connected by flowing lines —
+   abstractly forming a scatter+trend shape.
+   Nodes graduate from amber → lavender → cobalt.
+────────────────────────────────────────────── */
 function LogoIcon() {
+  const nodes = [
+    { cx: 5,  cy: 25, r: 2.8 },   // anchor low-left (amber)
+    { cx: 11, cy: 16, r: 2.2 },   // mid-left
+    { cx: 18, cy: 9,  r: 3.2 },   // peak (lavender)
+    { cx: 26, cy: 13, r: 1.8 },   // high-right (cobalt)
+    { cx: 24, cy: 23, r: 2.4 },   // low-right
+  ];
+
+  /* curved path through nodes for the trend line */
+  const d = `M ${nodes[0].cx} ${nodes[0].cy}
+             C 8 20, 14 18, ${nodes[1].cx} ${nodes[1].cy}
+             C 14 14, 15 10, ${nodes[2].cx} ${nodes[2].cy}
+             C 22 7,  26 10, ${nodes[3].cx} ${nodes[3].cy}
+             C 27 18, 26 20, ${nodes[4].cx} ${nodes[4].cy}`;
+
   return (
-    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
       <defs>
-        <linearGradient id="bar-g" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#f97316" />
-          <stop offset="100%" stopColor="#a855f7" />
+        <linearGradient id="lg-node" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%"   stopColor="#f59e0b" />
+          <stop offset="40%"  stopColor="#a78bfa" />
+          <stop offset="100%" stopColor="#3b82f6" />
         </linearGradient>
+        <linearGradient id="lg-line" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%"   stopColor="#f59e0b" stopOpacity="0.7" />
+          <stop offset="50%"  stopColor="#a78bfa" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.5" />
+        </linearGradient>
+        {/* Subtle glow filter */}
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="0.8" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
       </defs>
-      <rect x="1"  y="18" width="5" height="8"  rx="1.5" fill="url(#bar-g)" opacity="0.7" />
-      <rect x="8"  y="12" width="5" height="14" rx="1.5" fill="url(#bar-g)" opacity="0.82" />
-      <rect x="15" y="7"  width="5" height="19" rx="1.5" fill="url(#bar-g)" />
-      <rect x="22" y="2"  width="5" height="24" rx="1.5" fill="url(#bar-g)" />
+
+      {/* Trend curve */}
+      <path d={d} stroke="url(#lg-line)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+
+      {/* Connector tick marks (mini horizontal lines on each node, data-chart feel) */}
+      {nodes.map((n, i) => (
+        <line key={`tick-${i}`}
+          x1={n.cx - n.r * 0.7} y1={n.cy}
+          x2={n.cx + n.r * 0.7} y2={n.cy}
+          stroke="url(#lg-node)" strokeWidth="0.7" opacity="0.4" />
+      ))}
+
+      {/* Nodes */}
+      {nodes.map((n, i) => (
+        <circle
+          key={i}
+          cx={n.cx} cy={n.cy} r={n.r}
+          fill="url(#lg-node)"
+          filter="url(#glow)"
+          opacity={0.8 + i * 0.04}
+        />
+      ))}
+
+      {/* Small accent rings on peak node */}
+      <circle cx={nodes[2].cx} cy={nodes[2].cy} r={nodes[2].r + 2.2} stroke="url(#lg-node)" strokeWidth="0.6" fill="none" opacity="0.25" />
+      <circle cx={nodes[2].cx} cy={nodes[2].cy} r={nodes[2].r + 4}   stroke="url(#lg-node)" strokeWidth="0.3" fill="none" opacity="0.12" />
     </svg>
   );
 }
 
+/* "Info" lavender · "Art" cobalt — visible on the olive-yellow nav bg */
 function LogoText() {
   return (
-    <span
-      className="text-2xl font-black tracking-tight bg-clip-text text-transparent"
-      style={{
-        fontFamily: "'Plus Jakarta Sans', sans-serif",
-        backgroundImage: "linear-gradient(135deg,#f97316 0%,#ec4899 40%,#a855f7 70%,#6366f1 100%)",
-      }}
-    >
-      InfoArt
+    <span className="text-2xl font-black tracking-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+      <span style={{ color: "#c4b5fd" }}>Info</span>
+      <span style={{ color: "#93c5fd" }}>Art</span>
     </span>
   );
 }
 
-/* ── Olive-yellow nav pill style ── */
 const NAV_BG = {
   background: "linear-gradient(135deg, rgba(101,91,14,0.96) 0%, rgba(133,118,18,0.96) 45%, rgba(155,138,30,0.96) 100%)",
   border: "1px solid rgba(255,220,80,0.18)",
@@ -54,7 +102,6 @@ const NAV_BG = {
   WebkitBackdropFilter: "blur(16px)",
 };
 
-/* ── White emboss capsule ── */
 const ACTIVE_PILL_STYLE: React.CSSProperties = {
   background: "linear-gradient(180deg, #ffffff 0%, #f3f3ee 100%)",
   boxShadow: [
@@ -67,28 +114,23 @@ const ACTIVE_PILL_STYLE: React.CSSProperties = {
   ].join(", "),
 };
 
-interface NavbarProps {
-  onSearchOpen: () => void;
-}
+interface NavbarProps { onSearchOpen: () => void; }
 
 export default function Navbar({ onSearchOpen }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [scrolled, setScrolled]   = useState(false);
+  const [megaOpen, setMegaOpen]   = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
   const megaRef = useRef<HTMLDivElement>(null);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setMegaOpen(false);
-  }, [location]);
+  useEffect(() => { setMobileOpen(false); setMegaOpen(false); }, [location]);
 
   const navLinks = [
     { label: "Home",     href: "/" },
@@ -99,15 +141,12 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
     { label: "Contact",  href: "/contact" },
   ];
 
-  const isActive = (href: string) =>
-    href === "/" ? location === "/" : location.startsWith(href);
+  const isActive = (href: string) => href === "/" ? location === "/" : location.startsWith(href);
   const isTutorialsActive = location.startsWith("/tutorials");
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "shadow-xl" : ""
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "shadow-xl" : ""}`}
       style={scrolled ? { background: "rgba(255,255,255,0.6)", backdropFilter: "blur(20px)" } : { background: "transparent" }}
       data-testid="navbar"
     >
@@ -121,7 +160,7 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
           </span>
         </Link>
 
-        {/* ── Desktop nav: olive-yellow pill container ── */}
+        {/* Desktop nav — olive-yellow capsule */}
         <div className="hidden lg:block">
           <div className="flex items-center px-1.5 py-1.5 rounded-full gap-0.5" style={NAV_BG}>
             <LayoutGroup id="main-nav">
@@ -135,18 +174,12 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                       whileHover={{ color: active ? "#3b3200" : "rgba(255,255,220,1)" }}
                       data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
-                      {/* Shared-layout capsule: slides fluidly on page change */}
                       {active && (
                         <motion.div
                           layoutId="active-pill"
                           className="absolute inset-0 rounded-full"
                           style={ACTIVE_PILL_STYLE}
-                          transition={{
-                            type: "spring",
-                            stiffness: 220,
-                            damping: 28,
-                            mass: 0.9,
-                          }}
+                          transition={{ type: "spring", stiffness: 220, damping: 28, mass: 0.9 }}
                         />
                       )}
                       <span className="relative z-10">{link.label}</span>
@@ -178,14 +211,10 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                   )}
                   <span className="relative z-10 flex items-center gap-1">
                     Tutorials
-                    <ChevronDown
-                      size={12}
-                      className={`transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
-                    />
+                    <ChevronDown size={12} className={`transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`} />
                   </span>
                 </motion.span>
 
-                {/* Mega-menu dropdown */}
                 <AnimatePresence>
                   {megaOpen && (
                     <motion.div
@@ -223,9 +252,7 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                             >
                               <span className="text-lg w-7 text-center flex-shrink-0">{cat.icon}</span>
                               <div>
-                                <div className="text-sm font-semibold text-gray-800 group-hover:text-amber-700 transition-colors">
-                                  {cat.name}
-                                </div>
+                                <div className="text-sm font-semibold text-gray-800 group-hover:text-amber-700 transition-colors">{cat.name}</div>
                                 <div className="text-xs text-gray-500">{cat.desc}</div>
                               </div>
                             </motion.div>
@@ -242,37 +269,19 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
 
         {/* Right icons */}
         <div className="hidden lg:flex items-center gap-1 flex-shrink-0">
-          <button
-            onClick={onSearchOpen}
-            className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-amber-50/60 transition-all duration-300 cursor-pointer"
-            data-testid="search-button"
-          >
+          <button onClick={onSearchOpen} className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-amber-50/60 transition-all duration-300 cursor-pointer" data-testid="search-button">
             <Search size={17} />
           </button>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-amber-50/60 transition-all duration-300"
-            data-testid="github-nav-link"
-          >
+          <a href="https://github.com" target="_blank" rel="noreferrer" className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-amber-50/60 transition-all duration-300" data-testid="github-nav-link">
             <Github size={17} />
           </a>
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-amber-50/60 transition-all duration-300 cursor-pointer"
-            data-testid="theme-toggle"
-          >
+          <button onClick={toggleTheme} className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-amber-50/60 transition-all duration-300 cursor-pointer" data-testid="theme-toggle">
             {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
           </button>
         </div>
 
         {/* Mobile burger */}
-        <button
-          className="lg:hidden p-2 rounded-xl hover:bg-secondary transition-all duration-300 cursor-pointer ml-auto"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          data-testid="mobile-menu-button"
-        >
+        <button className="lg:hidden p-2 rounded-xl hover:bg-secondary transition-all duration-300 cursor-pointer ml-auto" onClick={() => setMobileOpen(!mobileOpen)} data-testid="mobile-menu-button">
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
@@ -285,32 +294,21 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden border-t border-border overflow-hidden"
-            style={{ background: "rgba(101,91,14,0.97)", backdropFilter: "blur(16px)" }}
+            className="lg:hidden border-t overflow-hidden"
+            style={{ background: "rgba(101,91,14,0.97)", backdropFilter: "blur(16px)", borderColor: "rgba(255,220,80,0.15)" }}
           >
             <div className="px-6 py-4 space-y-1">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
-                  <span
-                    className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
-                    style={
-                      isActive(link.href)
-                        ? { ...ACTIVE_PILL_STYLE, color: "#3b3200" }
-                        : { color: "rgba(255,240,180,0.9)" }
-                    }
-                  >
+                  <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
+                    style={isActive(link.href) ? { ...ACTIVE_PILL_STYLE, color: "#3b3200" } : { color: "rgba(255,240,180,0.9)" }}>
                     {link.label}
                   </span>
                 </Link>
               ))}
               <Link href="/tutorials">
                 <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
-                  style={
-                    isTutorialsActive
-                      ? { ...ACTIVE_PILL_STYLE, color: "#3b3200" }
-                      : { color: "rgba(255,240,180,0.9)" }
-                  }
-                >
+                  style={isTutorialsActive ? { ...ACTIVE_PILL_STYLE, color: "#3b3200" } : { color: "rgba(255,240,180,0.9)" }}>
                   Tutorials
                 </span>
               </Link>
@@ -324,15 +322,9 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                 ))}
               </div>
               <div className="flex items-center gap-3 pt-3 px-4 border-t mt-2" style={{ borderColor: "rgba(255,220,80,0.15)" }}>
-                <button onClick={onSearchOpen} className="p-2 rounded-xl cursor-pointer" style={{ color: "rgba(255,240,180,0.8)" }}>
-                  <Search size={18} />
-                </button>
-                <button onClick={toggleTheme} className="p-2 rounded-xl cursor-pointer" style={{ color: "rgba(255,240,180,0.8)" }}>
-                  {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-                </button>
-                <a href="https://github.com" target="_blank" rel="noreferrer" className="p-2 rounded-xl" style={{ color: "rgba(255,240,180,0.8)" }}>
-                  <Github size={18} />
-                </a>
+                <button onClick={onSearchOpen} className="p-2 rounded-xl cursor-pointer" style={{ color: "rgba(255,240,180,0.8)" }}><Search size={18} /></button>
+                <button onClick={toggleTheme} className="p-2 rounded-xl cursor-pointer" style={{ color: "rgba(255,240,180,0.8)" }}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}</button>
+                <a href="https://github.com" target="_blank" rel="noreferrer" className="p-2 rounded-xl" style={{ color: "rgba(255,240,180,0.8)" }}><Github size={18} /></a>
               </div>
             </div>
           </motion.div>
