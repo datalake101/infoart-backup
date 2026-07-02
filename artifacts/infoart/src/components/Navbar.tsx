@@ -96,11 +96,11 @@ function LogoText() {
 }
 
 const NAV_BG = {
-  background: "#76944C",
-  border: "1px solid rgba(200,218,166,0.3)",
+  background: "linear-gradient(135deg, #c4b5fd 0%, #a5b4fc 50%, #93c5fd 100%)",
+  border: "1px solid rgba(255,255,255,0.35)",
   backdropFilter: "blur(16px)",
   WebkitBackdropFilter: "blur(16px)",
-  boxShadow: "0 4px 20px rgba(118,148,76,0.3), inset 0 1px 0 rgba(200,218,166,0.2)",
+  boxShadow: "0 4px 20px rgba(165,180,252,0.4), inset 0 1px 0 rgba(255,255,255,0.25)",
 };
 
 /* ── Active capsule: #C8DAA6 with crafted emboss ── */
@@ -172,8 +172,8 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                   <Link key={link.href} href={link.href}>
                     <motion.span
                       className="relative block px-4 py-1.5 rounded-full cursor-pointer select-none whitespace-nowrap text-sm font-semibold"
-                      style={{ color: active ? "#3b3200" : "rgba(255,240,180,0.85)" }}
-                      whileHover={{ color: active ? "#3b3200" : "rgba(255,255,220,1)" }}
+                      style={{ color: active ? "#2d4a1e" : "rgba(30,20,80,0.72)" }}
+                      whileHover={{ color: active ? "#2d4a1e" : "rgba(30,20,80,1)" }}
                       data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       {active && (
@@ -199,8 +199,8 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
               >
                 <motion.span
                   className="relative flex items-center gap-1 px-4 py-1.5 rounded-full cursor-pointer select-none whitespace-nowrap text-sm font-semibold"
-                  style={{ color: isTutorialsActive ? "#3b3200" : "rgba(255,240,180,0.85)" }}
-                  whileHover={{ color: isTutorialsActive ? "#3b3200" : "rgba(255,255,220,1)" }}
+                  style={{ color: isTutorialsActive ? "#2d4a1e" : "rgba(30,20,80,0.72)" }}
+                  whileHover={{ color: isTutorialsActive ? "#2d4a1e" : "rgba(30,20,80,1)" }}
                   data-testid="nav-tutorials"
                 >
                   {isTutorialsActive && (
@@ -227,16 +227,16 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                       className="absolute top-full right-0 mt-3 w-72 rounded-2xl p-3 shadow-2xl"
                       style={{
                         background: "rgba(255,255,255,0.97)",
-                        border: "1px solid rgba(255,210,60,0.2)",
+                        border: "1px solid rgba(165,180,252,0.25)",
                         backdropFilter: "blur(20px)",
-                        boxShadow: "0 24px 60px rgba(101,91,14,0.2), 0 4px 20px rgba(0,0,0,0.08)",
+                        boxShadow: "0 24px 60px rgba(165,180,252,0.2), 0 4px 20px rgba(0,0,0,0.08)",
                       }}
                     >
-                      <div className="mb-2 pb-2 border-b px-1" style={{ borderColor: "rgba(180,160,30,0.2)" }}>
+                      <div className="mb-2 pb-2 border-b px-1" style={{ borderColor: "rgba(165,180,252,0.2)" }}>
                         <Link href="/tutorials">
                           <span
                             className="text-xs font-bold uppercase tracking-wider cursor-pointer bg-clip-text text-transparent"
-                            style={{ backgroundImage: "linear-gradient(90deg,#9a7a10,#c8a820)" }}
+                            style={{ backgroundImage: "linear-gradient(90deg,#a78bfa,#60a5fa)" }}
                             data-testid="all-tutorials-link"
                           >
                             All Tutorials →
@@ -297,20 +297,20 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden border-t overflow-hidden"
-            style={{ background: "rgba(101,91,14,0.97)", backdropFilter: "blur(16px)", borderColor: "rgba(255,220,80,0.15)" }}
+            style={{ background: "linear-gradient(135deg, rgba(196,181,253,0.97) 0%, rgba(147,197,253,0.97) 100%)", backdropFilter: "blur(16px)", borderColor: "rgba(255,255,255,0.2)" }}
           >
             <div className="px-6 py-4 space-y-1">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
-                    style={isActive(link.href) ? { ...ACTIVE_PILL_STYLE, color: "#3b3200" } : { color: "rgba(255,240,180,0.9)" }}>
+                    style={isActive(link.href) ? { ...ACTIVE_PILL_STYLE, color: "#2d4a1e" } : { color: "rgba(30,20,80,0.75)" }}>
                     {link.label}
                   </span>
                 </Link>
               ))}
               <Link href="/tutorials">
                 <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
-                  style={isTutorialsActive ? { ...ACTIVE_PILL_STYLE, color: "#3b3200" } : { color: "rgba(255,240,180,0.9)" }}>
+                  style={isTutorialsActive ? { ...ACTIVE_PILL_STYLE, color: "#2d4a1e" } : { color: "rgba(30,20,80,0.75)" }}>
                   Tutorials
                 </span>
               </Link>
