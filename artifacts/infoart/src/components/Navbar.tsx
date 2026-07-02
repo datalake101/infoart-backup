@@ -1,86 +1,56 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
-import { Moon, Sun, Search, Github, Menu, X, ChevronDown } from "lucide-react";
+import { Moon, Sun, Search, Github, Menu, X, ChevronDown, TrendingUp, Code2, Database, Activity, LayoutDashboard, BarChart2, Layers, MessageSquare, PieChart } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const tutorialCategories = [
-  { name: "R",          href: "/tutorials/r",          icon: "📊", desc: "Statistical computing & visualization" },
-  { name: "Python",     href: "/tutorials/python",     icon: "🐍", desc: "Data science & machine learning" },
-  { name: "SQL",        href: "/tutorials/sql",        icon: "🗃️", desc: "Analytical queries & data modeling" },
-  { name: "JavaScript", href: "/tutorials/javascript", icon: "⚡", desc: "Data viz & web analytics" },
-  { name: "Tableau",    href: "/tutorials/tableau",    icon: "📋", desc: "Visual analytics & dashboards" },
-  { name: "Stata",      href: "/tutorials/stata",      icon: "📈", desc: "Econometrics & statistics" },
-  { name: "Scala",      href: "/tutorials/scala",      icon: "🔥", desc: "Big data & Apache Spark" },
+  { name: "R",          href: "/tutorials/r",          icon: <TrendingUp size={15} />,     color: "#818cf8" },
+  { name: "Python",     href: "/tutorials/python",     icon: <Code2 size={15} />,          color: "#60a5fa" },
+  { name: "SQL",        href: "/tutorials/sql",        icon: <Database size={15} />,       color: "#a78bfa" },
+  { name: "JavaScript", href: "/tutorials/javascript", icon: <Activity size={15} />,       color: "#38bdf8" },
+  { name: "Tableau",    href: "/tutorials/tableau",    icon: <LayoutDashboard size={15} />, color: "#818cf8" },
+  { name: "Stata",      href: "/tutorials/stata",      icon: <BarChart2 size={15} />,      color: "#6366f1" },
+  { name: "Scala",      href: "/tutorials/scala",      icon: <Layers size={15} />,         color: "#60a5fa" },
+  { name: "NLP",        href: "/tutorials/nlp",        icon: <MessageSquare size={15} />,  color: "#a78bfa" },
+  { name: "Data Viz",   href: "/tutorials/dataviz",    icon: <PieChart size={15} />,       color: "#38bdf8" },
 ];
 
 /* ──────────────────────────────────────────────
-   LOGO: Data-constellation mark
-   Five nodes connected by flowing lines —
-   abstractly forming a scatter+trend shape.
-   Nodes graduate from amber → lavender → cobalt.
+   LOGO: Six-petal organic bloom
+   Overlapping ellipses rotated around center —
+   gradient lavender → cobalt, Claude-inspired.
 ────────────────────────────────────────────── */
 function LogoIcon() {
-  const nodes = [
-    { cx: 5,  cy: 25, r: 2.8 },   // anchor low-left (amber)
-    { cx: 11, cy: 16, r: 2.2 },   // mid-left
-    { cx: 18, cy: 9,  r: 3.2 },   // peak (lavender)
-    { cx: 26, cy: 13, r: 1.8 },   // high-right (cobalt)
-    { cx: 24, cy: 23, r: 2.4 },   // low-right
-  ];
-
-  /* curved path through nodes for the trend line */
-  const d = `M ${nodes[0].cx} ${nodes[0].cy}
-             C 8 20, 14 18, ${nodes[1].cx} ${nodes[1].cy}
-             C 14 14, 15 10, ${nodes[2].cx} ${nodes[2].cy}
-             C 22 7,  26 10, ${nodes[3].cx} ${nodes[3].cy}
-             C 27 18, 26 20, ${nodes[4].cx} ${nodes[4].cy}`;
-
+  const angles = [0, 30, 60, 90, 120, 150];
   return (
     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
       <defs>
-        <linearGradient id="lg-node" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%"   stopColor="#f59e0b" />
-          <stop offset="40%"  stopColor="#a78bfa" />
-          <stop offset="100%" stopColor="#3b82f6" />
+        <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%"   stopColor="#c4b5fd" />
+          <stop offset="100%" stopColor="#818cf8" />
         </linearGradient>
-        <linearGradient id="lg-line" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%"   stopColor="#f59e0b" stopOpacity="0.7" />
-          <stop offset="50%"  stopColor="#a78bfa" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.5" />
+        <linearGradient id="lg-b" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stopColor="#a5b4fc" />
+          <stop offset="100%" stopColor="#60a5fa" />
         </linearGradient>
-        {/* Subtle glow filter */}
-        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="0.8" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <filter id="logo-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="0.6" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
       </defs>
-
-      {/* Trend curve */}
-      <path d={d} stroke="url(#lg-line)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-
-      {/* Connector tick marks (mini horizontal lines on each node, data-chart feel) */}
-      {nodes.map((n, i) => (
-        <line key={`tick-${i}`}
-          x1={n.cx - n.r * 0.7} y1={n.cy}
-          x2={n.cx + n.r * 0.7} y2={n.cy}
-          stroke="url(#lg-node)" strokeWidth="0.7" opacity="0.4" />
-      ))}
-
-      {/* Nodes */}
-      {nodes.map((n, i) => (
-        <circle
+      {angles.map((deg, i) => (
+        <ellipse
           key={i}
-          cx={n.cx} cy={n.cy} r={n.r}
-          fill="url(#lg-node)"
-          filter="url(#glow)"
-          opacity={0.8 + i * 0.04}
+          cx={16} cy={16}
+          rx={4.2} ry={9.5}
+          fill={i % 2 === 0 ? "url(#lg-a)" : "url(#lg-b)"}
+          opacity={0.68}
+          filter="url(#logo-blur)"
+          transform={`rotate(${deg} 16 16)`}
         />
       ))}
-
-      {/* Small accent rings on peak node */}
-      <circle cx={nodes[2].cx} cy={nodes[2].cy} r={nodes[2].r + 2.2} stroke="url(#lg-node)" strokeWidth="0.6" fill="none" opacity="0.25" />
-      <circle cx={nodes[2].cx} cy={nodes[2].cy} r={nodes[2].r + 4}   stroke="url(#lg-node)" strokeWidth="0.3" fill="none" opacity="0.12" />
+      <circle cx={16} cy={16} r={2.8} fill="white" opacity={0.92} />
     </svg>
   );
 }
@@ -103,16 +73,14 @@ const NAV_BG = {
   boxShadow: "0 4px 20px rgba(165,180,252,0.4), inset 0 1px 0 rgba(255,255,255,0.25)",
 };
 
-/* ── Active capsule: #C8DAA6 with crafted emboss ── */
+/* ── Active capsule: off-white with soft emboss ── */
 const ACTIVE_PILL_STYLE: React.CSSProperties = {
-  background: "linear-gradient(180deg, #d6e8b4 0%, #C8DAA6 60%, #bccf98 100%)",
+  background: "linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(250,249,255,0.96) 60%, rgba(241,239,252,0.94) 100%)",
   boxShadow: [
-    "inset 0 1px 0 rgba(255,255,255,0.75)",
-    "inset 0 -2px 0 rgba(0,0,0,0.1)",
-    "inset 2px 0 0 rgba(255,255,255,0.5)",
-    "inset -2px 0 0 rgba(0,0,0,0.06)",
-    "0 2px 8px rgba(0,0,0,0.15)",
-    "0 1px 3px rgba(0,0,0,0.1)",
+    "inset 0 1px 0 rgba(255,255,255,1)",
+    "inset 0 -1px 0 rgba(120,100,220,0.08)",
+    "0 2px 10px rgba(120,100,220,0.14)",
+    "0 1px 3px rgba(0,0,0,0.07)",
   ].join(", "),
 };
 
@@ -172,8 +140,8 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                   <Link key={link.href} href={link.href}>
                     <motion.span
                       className="relative block px-4 py-1.5 rounded-full cursor-pointer select-none whitespace-nowrap text-sm font-semibold"
-                      style={{ color: active ? "#2d4a1e" : "rgba(30,20,80,0.72)" }}
-                      whileHover={{ color: active ? "#2d4a1e" : "rgba(30,20,80,1)" }}
+                      style={{ color: active ? "#312e81" : "rgba(30,20,80,0.72)" }}
+                      whileHover={{ color: active ? "#312e81" : "rgba(30,20,80,1)" }}
                       data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       {active && (
@@ -199,8 +167,8 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
               >
                 <motion.span
                   className="relative flex items-center gap-1 px-4 py-1.5 rounded-full cursor-pointer select-none whitespace-nowrap text-sm font-semibold"
-                  style={{ color: isTutorialsActive ? "#2d4a1e" : "rgba(30,20,80,0.72)" }}
-                  whileHover={{ color: isTutorialsActive ? "#2d4a1e" : "rgba(30,20,80,1)" }}
+                  style={{ color: isTutorialsActive ? "#312e81" : "rgba(30,20,80,0.72)" }}
+                  whileHover={{ color: isTutorialsActive ? "#312e81" : "rgba(30,20,80,1)" }}
                   data-testid="nav-tutorials"
                 >
                   {isTutorialsActive && (
@@ -224,7 +192,7 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.97 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full right-0 mt-3 w-72 rounded-2xl p-3 shadow-2xl"
+                      className="absolute top-full right-0 mt-3 w-80 rounded-2xl p-3 shadow-2xl"
                       style={{
                         background: "rgba(255,255,255,0.97)",
                         border: "1px solid rgba(165,180,252,0.25)",
@@ -232,31 +200,34 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                         boxShadow: "0 24px 60px rgba(165,180,252,0.2), 0 4px 20px rgba(0,0,0,0.08)",
                       }}
                     >
-                      <div className="mb-2 pb-2 border-b px-1" style={{ borderColor: "rgba(165,180,252,0.2)" }}>
+                      <div className="mb-2.5 pb-2 border-b px-1 flex items-center justify-between" style={{ borderColor: "rgba(165,180,252,0.2)" }}>
+                        <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Topics</span>
                         <Link href="/tutorials">
                           <span
-                            className="text-xs font-bold uppercase tracking-wider cursor-pointer bg-clip-text text-transparent"
+                            className="text-xs font-bold cursor-pointer bg-clip-text text-transparent"
                             style={{ backgroundImage: "linear-gradient(90deg,#a78bfa,#60a5fa)" }}
                             data-testid="all-tutorials-link"
                           >
-                            All Tutorials →
+                            View all →
                           </span>
                         </Link>
                       </div>
-                      <div className="space-y-0.5">
+                      <div className="grid grid-cols-3 gap-1">
                         {tutorialCategories.map((cat) => (
                           <Link key={cat.name} href={cat.href}>
                             <motion.div
-                              whileHover={{ x: 3, backgroundColor: "rgba(180,160,30,0.06)" }}
+                              whileHover={{ scale: 1.04, backgroundColor: "rgba(165,180,252,0.1)" }}
                               transition={{ duration: 0.15 }}
-                              className="flex items-center gap-3 p-2.5 rounded-xl cursor-pointer group"
-                              data-testid={`mega-menu-${cat.name.toLowerCase()}`}
+                              className="flex flex-col items-center gap-1.5 p-2.5 rounded-xl cursor-pointer text-center"
+                              data-testid={`mega-menu-${cat.name.toLowerCase().replace(/\s+/g, "-")}`}
                             >
-                              <span className="text-lg w-7 text-center flex-shrink-0">{cat.icon}</span>
-                              <div>
-                                <div className="text-sm font-semibold text-gray-800 group-hover:text-amber-700 transition-colors">{cat.name}</div>
-                                <div className="text-xs text-gray-500">{cat.desc}</div>
+                              <div
+                                className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style={{ background: `${cat.color}18`, color: cat.color }}
+                              >
+                                {cat.icon}
                               </div>
+                              <span className="text-xs font-semibold text-gray-700 leading-tight">{cat.name}</span>
                             </motion.div>
                           </Link>
                         ))}
@@ -303,14 +274,14 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
-                    style={isActive(link.href) ? { ...ACTIVE_PILL_STYLE, color: "#2d4a1e" } : { color: "rgba(30,20,80,0.75)" }}>
+                    style={isActive(link.href) ? { ...ACTIVE_PILL_STYLE, color: "#312e81" } : { color: "rgba(30,20,80,0.75)" }}>
                     {link.label}
                   </span>
                 </Link>
               ))}
               <Link href="/tutorials">
                 <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
-                  style={isTutorialsActive ? { ...ACTIVE_PILL_STYLE, color: "#2d4a1e" } : { color: "rgba(30,20,80,0.75)" }}>
+                  style={isTutorialsActive ? { ...ACTIVE_PILL_STYLE, color: "#312e81" } : { color: "rgba(30,20,80,0.75)" }}>
                   Tutorials
                 </span>
               </Link>

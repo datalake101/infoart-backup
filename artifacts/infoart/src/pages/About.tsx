@@ -59,11 +59,6 @@ export default function About() {
                     data-testid="profile-image"
                   />
                 </div>
-                {/* Decorative ring */}
-                <div
-                  className="absolute -inset-2 rounded-full -z-10 opacity-40"
-                  style={{ background: "conic-gradient(from 0deg, hsl(246 96% 70%), hsl(173 56% 50%), hsl(246 96% 70%))" }}
-                />
               </div>
             </motion.div>
 
