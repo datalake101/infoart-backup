@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Github, Twitter, Linkedin, Mail, ArrowRight, Download } from "lucide-react";
+import { Github, Twitter, Linkedin, Mail, ArrowRight, Download, Server, MessageSquare, TrendingUp, Database, PieChart, Cpu } from "lucide-react";
 import Footer from "@/components/Footer";
 
 const stagger = {
@@ -13,12 +13,12 @@ const fadeUp = {
 };
 
 const skills = [
-  { area: "Big Data Engineering", tools: ["Apache Spark", "Kafka", "Hadoop", "Scala", "Databricks"], color: "text-red-500" },
-  { area: "Natural Language Processing", tools: ["Transformers", "BERT", "spaCy", "HuggingFace", "LLMs"], color: "text-yellow-500" },
-  { area: "Quantitative Analysis", tools: ["R", "Stata", "Econometrics", "Time Series", "Bayesian Stats"], color: "text-blue-500" },
-  { area: "SQL & Data Modeling", tools: ["PostgreSQL", "dbt", "BigQuery", "Window Functions", "CTEs"], color: "text-emerald-500" },
-  { area: "Data Visualization", tools: ["ggplot2", "Plotly", "D3.js", "Tableau", "Observable"], color: "text-purple-500" },
-  { area: "Machine Learning", tools: ["scikit-learn", "PyTorch", "XGBoost", "MLflow", "Feature Eng."], color: "text-orange-500" },
+  { area: "Big Data Engineering",        tools: ["Apache Spark", "Kafka", "Hadoop", "Scala", "Databricks"],      icon: <Server size={16} />,       iconBg: "rgba(239,68,68,0.1)",    iconColor: "#ef4444" },
+  { area: "Natural Language Processing", tools: ["Transformers", "BERT", "spaCy", "HuggingFace", "LLMs"],        icon: <MessageSquare size={16} />, iconBg: "rgba(234,179,8,0.1)",    iconColor: "#ca8a04" },
+  { area: "Quantitative Analysis",       tools: ["R", "Stata", "Econometrics", "Time Series", "Bayesian Stats"],  icon: <TrendingUp size={16} />,   iconBg: "rgba(59,130,246,0.1)",   iconColor: "#3b82f6" },
+  { area: "SQL & Data Modeling",         tools: ["PostgreSQL", "dbt", "BigQuery", "Window Functions", "CTEs"],    icon: <Database size={16} />,     iconBg: "rgba(16,185,129,0.1)",   iconColor: "#10b981" },
+  { area: "Data Visualization",          tools: ["ggplot2", "Plotly", "D3.js", "Tableau", "Observable"],         icon: <PieChart size={16} />,     iconBg: "rgba(168,85,247,0.1)",   iconColor: "#a855f7" },
+  { area: "Machine Learning",            tools: ["scikit-learn", "PyTorch", "XGBoost", "MLflow", "Feature Eng."], icon: <Cpu size={16} />,          iconBg: "rgba(249,115,22,0.1)",   iconColor: "#f97316" },
 ];
 
 const timeline = [
@@ -188,7 +188,12 @@ export default function About() {
                 className="glass-card rounded-2xl p-5 h-full flex flex-col"
                 data-testid={`skill-card-${skill.area.toLowerCase().replace(/\s+/g, "-")}`}
               >
-                <h3 className={`font-bold text-base mb-3 ${skill.color}`}>{skill.area}</h3>
+                <div className="flex items-center gap-2.5 mb-3">
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: skill.iconBg, color: skill.iconColor }}>
+                    {skill.icon}
+                  </div>
+                  <h3 className="font-bold text-sm leading-tight" style={{ color: skill.iconColor }}>{skill.area}</h3>
+                </div>
                 <div className="flex flex-wrap gap-2 flex-1">
                   {skill.tools.map((tool) => (
                     <span

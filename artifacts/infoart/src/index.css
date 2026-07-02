@@ -261,7 +261,7 @@
     pointer-events: none;
   }
   .glass-card {
-    @apply bg-white/60 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-lg;
+    @apply bg-white/60 dark:bg-black/40 backdrop-blur-xl shadow-lg;
   }
   .glass-panel {
     @apply bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-white/20 dark:border-white/10;

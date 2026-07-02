@@ -534,6 +534,233 @@ Use this as a table calculation along Year to show year-over-year growth rates.
     `
   },
   {
+    id: "17",
+    title: "Named Entity Recognition with spaCy",
+    slug: "named-entity-recognition-spacy",
+    category: "NLP",
+    description: "Build a production-ready NER pipeline using spaCy to extract people, organizations, and locations from unstructured text.",
+    readingTime: "14 min read",
+    publishDate: "Dec 10, 2024",
+    tags: ["NLP", "spaCy", "NER"],
+    featuredImage: "https://picsum.photos/800/400?random=17",
+    content: `
+# Named Entity Recognition with spaCy
+
+NER lets you extract structured meaning from raw text automatically.
+
+## Setup
+
+\`\`\`python
+import spacy
+
+nlp = spacy.load("en_core_web_trf")
+
+text = """
+Apple Inc. was founded by Steve Jobs in Cupertino, California.
+The company reported $89.5 billion in revenue last quarter.
+"""
+
+doc = nlp(text)
+
+for ent in doc.ents:
+    print(f"{ent.text:<30} {ent.label_:<12} {spacy.explain(ent.label_)}")
+\`\`\`
+
+## Training a Custom NER Model
+
+\`\`\`python
+from spacy.training import Example
+import random
+
+TRAIN_DATA = [
+    ("Spark processes petabytes of data", {"entities": [(0, 5, "TECH")]}),
+    ("Kafka streams events in real-time",  {"entities": [(0, 5, "TECH")]}),
+]
+
+nlp = spacy.blank("en")
+ner = nlp.add_pipe("ner")
+ner.add_label("TECH")
+
+optimizer = nlp.begin_training()
+for epoch in range(20):
+    random.shuffle(TRAIN_DATA)
+    for text, annotations in TRAIN_DATA:
+        example = Example.from_dict(nlp.make_doc(text), annotations)
+        nlp.update([example], sgd=optimizer)
+\`\`\`
+    `
+  },
+  {
+    id: "18",
+    title: "Semantic Search with Sentence Transformers",
+    slug: "semantic-search-sentence-transformers",
+    category: "NLP",
+    description: "Build a semantic document search engine using sentence embeddings and cosine similarity — no keyword matching needed.",
+    readingTime: "12 min read",
+    publishDate: "Jan 08, 2025",
+    tags: ["NLP", "Embeddings", "Search"],
+    featuredImage: "https://picsum.photos/800/400?random=18",
+    content: `
+# Semantic Search with Sentence Transformers
+
+Semantic search finds meaning, not just keywords.
+
+## Generating Embeddings
+
+\`\`\`python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+corpus = [
+    "How do I handle missing data in pandas?",
+    "Best practices for SQL query optimization",
+    "Introduction to Apache Spark architecture",
+    "Understanding gradient descent in neural networks",
+]
+
+embeddings = model.encode(corpus, normalize_embeddings=True)
+print(f"Embedding shape: {embeddings.shape}")  # (4, 384)
+\`\`\`
+
+## Cosine Similarity Search
+
+\`\`\`python
+from sklearn.metrics.pairwise import cosine_similarity
+
+query = "dealing with null values in dataframes"
+query_emb = model.encode([query], normalize_embeddings=True)
+
+scores = cosine_similarity(query_emb, embeddings)[0]
+ranked = sorted(zip(scores, corpus), reverse=True)
+
+for score, doc in ranked:
+    print(f"{score:.3f}  {doc}")
+\`\`\`
+    `
+  },
+  {
+    id: "19",
+    title: "Grammar of Graphics: ggplot2 Mastery",
+    slug: "grammar-of-graphics-ggplot2",
+    category: "Data Viz",
+    description: "Master the grammar of graphics in R — layers, aesthetics, facets, and themes to build publication-quality data visualizations.",
+    readingTime: "13 min read",
+    publishDate: "Feb 03, 2025",
+    tags: ["Data Viz", "ggplot2", "R"],
+    featuredImage: "https://picsum.photos/800/400?random=19",
+    content: `
+# Grammar of Graphics with ggplot2
+
+Every great chart is built from the same grammar: data + aesthetics + geoms + themes.
+
+## Layered Chart Building
+
+\`\`\`R
+library(ggplot2)
+library(dplyr)
+library(gapminder)
+
+gapminder |>
+  filter(year == 2007) |>
+  ggplot(aes(x = gdpPercap, y = lifeExp,
+             size = pop, color = continent)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::dollar) +
+  scale_size(range = c(2, 20), guide = "none") +
+  labs(
+    title = "Wealth vs Life Expectancy (2007)",
+    x = "GDP per Capita (log scale)",
+    y = "Life Expectancy",
+    color = "Continent"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "bottom")
+\`\`\`
+
+## Facet Grids for Multi-Panel Plots
+
+\`\`\`R
+gapminder |>
+  ggplot(aes(x = year, y = lifeExp, group = country, color = continent)) +
+  geom_line(alpha = 0.3, linewidth = 0.4) +
+  facet_wrap(~ continent) +
+  theme_minimal() +
+  theme(legend.position = "none")
+\`\`\`
+    `
+  },
+  {
+    id: "20",
+    title: "Building Interactive Dashboards with Dash",
+    slug: "interactive-dashboards-dash",
+    category: "Data Viz",
+    description: "Create fully interactive data dashboards in Python using Plotly Dash — callbacks, dropdowns, graphs, and live data updates.",
+    readingTime: "16 min read",
+    publishDate: "Mar 15, 2025",
+    tags: ["Data Viz", "Dash", "Python"],
+    featuredImage: "https://picsum.photos/800/400?random=20",
+    content: `
+# Interactive Dashboards with Plotly Dash
+
+Dash turns your Python analysis into a shareable web app — no JavaScript required.
+
+## App Structure
+
+\`\`\`python
+from dash import Dash, dcc, html, Input, Output
+import plotly.express as px
+import pandas as pd
+
+app = Dash(__name__)
+df = px.data.gapminder()
+
+app.layout = html.Div([
+    html.H1("Global Development Dashboard"),
+    dcc.Dropdown(
+        id="continent-filter",
+        options=[{"label": c, "value": c} for c in df.continent.unique()],
+        value="Asia",
+        clearable=False
+    ),
+    dcc.Graph(id="scatter-plot"),
+    dcc.Graph(id="time-series"),
+])
+\`\`\`
+
+## Callbacks for Interactivity
+
+\`\`\`python
+@app.callback(
+    Output("scatter-plot", "figure"),
+    Output("time-series", "figure"),
+    Input("continent-filter", "value")
+)
+def update_charts(continent):
+    filtered = df[df.continent == continent]
+
+    scatter = px.scatter(
+        filtered[filtered.year == 2007],
+        x="gdpPercap", y="lifeExp",
+        size="pop", hover_name="country",
+        log_x=True, title=f"{continent}: GDP vs Life Expectancy"
+    )
+
+    ts = px.line(
+        filtered.groupby("year")["lifeExp"].mean().reset_index(),
+        x="year", y="lifeExp",
+        title=f"{continent}: Average Life Expectancy Over Time"
+    )
+
+    return scatter, ts
+
+if __name__ == "__main__":
+    app.run(debug=True)
+\`\`\`
+    `
+  },
+  {
     id: "16",
     title: "Building Tableau Story Points & Dashboard Actions",
     slug: "tableau-story-points-dashboard-actions",

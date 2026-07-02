@@ -22,6 +22,8 @@ const CATEGORY_BADGE: Record<string, { bg: string; text: string }> = {
   SQL:        { bg: "rgba(16,185,129,0.85)",  text: "#fff" },
   JavaScript: { bg: "rgba(245,158,11,0.90)",  text: "#1a1a1a" },
   Tableau:    { bg: "rgba(14,165,233,0.85)",  text: "#fff" },
+  NLP:        { bg: "rgba(139,92,246,0.85)",  text: "#fff" },
+  "Data Viz": { bg: "rgba(6,182,212,0.85)",   text: "#fff" },
 };
 
 export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
@@ -39,7 +41,6 @@ export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
           style={{
             background: "linear-gradient(160deg, #1e1b4b 0%, #0f172a 50%, #1e1b4b 100%)",
             boxShadow: "0 4px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.07)",
-            border: "1px solid rgba(255,255,255,0.08)",
           }}
         >
           {/* Image */}

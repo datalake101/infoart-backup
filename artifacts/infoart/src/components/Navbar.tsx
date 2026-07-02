@@ -108,7 +108,6 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
     { label: "Projects", href: "/projects" },
     { label: "Big Data", href: "/big-data" },
     { label: "Quant",    href: "/quantitative" },
-    { label: "Contact",  href: "/contact" },
   ];
 
   const isActive = (href: string) => href === "/" ? location === "/" : location.startsWith(href);
@@ -236,6 +235,26 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                   )}
                 </AnimatePresence>
               </div>
+
+              {/* Contact — after Tutorials */}
+              <Link href="/contact">
+                <motion.span
+                  className="relative block px-4 py-1.5 rounded-full cursor-pointer select-none whitespace-nowrap text-sm font-semibold"
+                  style={{ color: isActive("/contact") ? "#312e81" : "rgba(30,20,80,0.72)" }}
+                  whileHover={{ color: isActive("/contact") ? "#312e81" : "rgba(30,20,80,1)" }}
+                  data-testid="nav-contact"
+                >
+                  {isActive("/contact") && (
+                    <motion.div
+                      layoutId="active-pill"
+                      className="absolute inset-0 rounded-full"
+                      style={ACTIVE_PILL_STYLE}
+                      transition={{ type: "spring", stiffness: 220, damping: 28, mass: 0.9 }}
+                    />
+                  )}
+                  <span className="relative z-10">Contact</span>
+                </motion.span>
+              </Link>
             </LayoutGroup>
           </div>
         </div>
@@ -285,16 +304,22 @@ export default function Navbar({ onSearchOpen }: NavbarProps) {
                   Tutorials
                 </span>
               </Link>
+              <Link href="/contact">
+                <span className="block px-4 py-3 rounded-2xl cursor-pointer font-semibold text-sm transition-all"
+                  style={isActive("/contact") ? { ...ACTIVE_PILL_STYLE, color: "#312e81" } : { color: "rgba(30,20,80,0.75)" }}>
+                  Contact
+                </span>
+              </Link>
               <div className="pl-4 space-y-0.5 pt-1">
                 {tutorialCategories.map((c) => (
                   <Link key={c.name} href={c.href}>
-                    <span className="flex items-center gap-2 px-4 py-2 rounded-xl cursor-pointer text-sm" style={{ color: "rgba(255,230,140,0.8)" }}>
-                      <span>{c.icon}</span>{c.name}
+                    <span className="flex items-center gap-2 px-4 py-2 rounded-xl cursor-pointer text-sm" style={{ color: "rgba(30,20,80,0.65)" }}>
+                      <span style={{ color: c.color }}>{c.icon}</span>{c.name}
                     </span>
                   </Link>
                 ))}
               </div>
-              <div className="flex items-center gap-3 pt-3 px-4 border-t mt-2" style={{ borderColor: "rgba(255,220,80,0.15)" }}>
+              <div className="flex items-center gap-3 pt-3 px-4 border-t mt-2" style={{ borderColor: "rgba(200,190,240,0.3)" }}>
                 <button onClick={onSearchOpen} className="p-2 rounded-xl cursor-pointer" style={{ color: "rgba(255,240,180,0.8)" }}><Search size={18} /></button>
                 <button onClick={toggleTheme} className="p-2 rounded-xl cursor-pointer" style={{ color: "rgba(255,240,180,0.8)" }}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}</button>
                 <a href="https://github.com" target="_blank" rel="noreferrer" className="p-2 rounded-xl" style={{ color: "rgba(255,240,180,0.8)" }}><Github size={18} /></a>

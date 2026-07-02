@@ -1,20 +1,22 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Search, BookOpen } from "lucide-react";
+import { Search, BookOpen, TrendingUp, Code2, Database, Activity, LayoutDashboard, BarChart2, Layers, MessageSquare, PieChart } from "lucide-react";
 import { tutorials } from "@/data/tutorials";
 import TutorialCard from "@/components/TutorialCard";
 import Footer from "@/components/Footer";
 
-const CATEGORIES = ["All", "R", "Python", "SQL", "JavaScript", "Tableau", "Stata", "Scala"];
+const CATEGORIES = ["All", "R", "Python", "SQL", "JavaScript", "Tableau", "Stata", "Scala", "NLP", "Data Viz"];
 
-const CATEGORY_META: Record<string, { icon: string; color: string; softBg: string; textColor: string }> = {
-  R:          { icon: "📊", color: "#3b82f6", softBg: "rgba(59,130,246,0.08)",   textColor: "#3b82f6" },
-  Python:     { icon: "🐍", color: "#eab308", softBg: "rgba(234,179,8,0.08)",    textColor: "#ca8a04" },
-  SQL:        { icon: "🗃️", color: "#10b981", softBg: "rgba(16,185,129,0.08)",   textColor: "#059669" },
-  JavaScript: { icon: "⚡", color: "#f59e0b", softBg: "rgba(245,158,11,0.08)",   textColor: "#d97706" },
-  Tableau:    { icon: "📋", color: "#0ea5e9", softBg: "rgba(14,165,233,0.08)",   textColor: "#0284c7" },
-  Stata:      { icon: "📈", color: "#a855f7", softBg: "rgba(168,85,247,0.08)",   textColor: "#9333ea" },
-  Scala:      { icon: "🔥", color: "#ef4444", softBg: "rgba(239,68,68,0.08)",    textColor: "#dc2626" },
+const CATEGORY_META: Record<string, { icon: JSX.Element; color: string; softBg: string; textColor: string }> = {
+  R:          { icon: <TrendingUp size={15} />,     color: "#3b82f6", softBg: "rgba(59,130,246,0.08)",   textColor: "#3b82f6" },
+  Python:     { icon: <Code2 size={15} />,          color: "#eab308", softBg: "rgba(234,179,8,0.08)",    textColor: "#ca8a04" },
+  SQL:        { icon: <Database size={15} />,        color: "#10b981", softBg: "rgba(16,185,129,0.08)",   textColor: "#059669" },
+  JavaScript: { icon: <Activity size={15} />,        color: "#f59e0b", softBg: "rgba(245,158,11,0.08)",   textColor: "#d97706" },
+  Tableau:    { icon: <LayoutDashboard size={15} />, color: "#0ea5e9", softBg: "rgba(14,165,233,0.08)",   textColor: "#0284c7" },
+  Stata:      { icon: <BarChart2 size={15} />,       color: "#a855f7", softBg: "rgba(168,85,247,0.08)",   textColor: "#9333ea" },
+  Scala:      { icon: <Layers size={15} />,          color: "#ef4444", softBg: "rgba(239,68,68,0.08)",    textColor: "#dc2626" },
+  NLP:        { icon: <MessageSquare size={15} />,   color: "#8b5cf6", softBg: "rgba(139,92,246,0.08)",   textColor: "#7c3aed" },
+  "Data Viz": { icon: <PieChart size={15} />,        color: "#06b6d4", softBg: "rgba(6,182,212,0.08)",    textColor: "#0891b2" },
 };
 
 const stagger = {
@@ -116,7 +118,7 @@ export default function Tutorials() {
                     }
                     data-testid={`filter-${cat.toLowerCase()}`}
                   >
-                    {meta && <span>{meta.icon}</span>}
+                    {meta && <span style={{ color: active ? "#fff" : meta.textColor }}>{meta.icon}</span>}
                     {cat}
                     <span className="text-xs opacity-70 font-normal">({count})</span>
                   </button>
@@ -148,7 +150,9 @@ export default function Tutorials() {
                       }}
                       data-testid={`cat-card-${cat.toLowerCase()}`}
                     >
-                      <span className="text-xl">{meta.icon}</span>
+                      <div className="w-7 h-7 flex items-center justify-center" style={{ color: active ? "#fff" : meta.textColor }}>
+                        {meta.icon}
+                      </div>
                       <div>
                         <div className="text-xs font-bold" style={{ color: active ? "#fff" : meta.textColor }}>{cat}</div>
                         <div className="text-xs opacity-70" style={{ color: active ? "rgba(255,255,255,0.8)" : meta.textColor }}>{count} tuts</div>
